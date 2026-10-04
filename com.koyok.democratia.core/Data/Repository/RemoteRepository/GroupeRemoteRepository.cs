@@ -14,8 +14,9 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
         public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             var groupe = (Groupe)parameters![0]!;
+            var internaute = (Internaute)parameters[1]!;
             var stringContent = new StringContent(JsonSerializer.Serialize(groupe), new MediaTypeHeaderValue("application/json"));
-            var requete = "groupes";
+            var requete = $"groupes/{internaute.idInternaute}";
 
             HttpResponseMessage? response;
             try
@@ -134,10 +135,10 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
             throw new NotImplementedException();
         }
 
-        public async Task<bool> AjouterCreateur(Guid? id_internaute, Guid? id_groupe)
+        public async Task<bool> AjouterInternaute(Guid? id_internaute, Guid? id_groupe, Role role)
         {
             var notificationId = 1;
-            List<object?> data = [id_groupe, id_internaute, (int)Role.Administrateur, notificationId];
+            List<object?> data = [id_groupe, id_internaute, (int)role, notificationId];
             var stringContent = new StringContent(JsonSerializer.Serialize(data), Encoding.UTF8, new MediaTypeHeaderValue("application/json"));
             var requete = $"groupes/internaute";
 

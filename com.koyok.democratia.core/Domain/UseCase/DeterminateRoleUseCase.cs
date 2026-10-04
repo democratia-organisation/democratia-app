@@ -1,5 +1,5 @@
 ﻿using com.koyok.democratia.Domain.Repository;
-using com.koyok.democratia.Lib;
+using com.koyok.democratia.Domain.Models;
 
 namespace com.koyok.democratia.Domain.UseCase
 {

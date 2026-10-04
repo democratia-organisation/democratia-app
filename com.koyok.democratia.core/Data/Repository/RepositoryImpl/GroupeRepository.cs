@@ -49,9 +49,9 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
             throw new NotImplementedException();
         }
 
-        public  async Task<bool> AjouterCreateur(Guid? id_internaute, Guid? id_groupe)
+        public  async Task<bool> AjouterInternaute(Guid? id_internaute, Guid? id_groupe, Role role)
         {
-            return await remote.AjouterCreateur(id_internaute, id_groupe);
+            return await remote.AjouterInternaute(id_internaute, id_groupe, role);
         }
 
         public async Task<string> GetRoleGroupe(string rowGroupe)

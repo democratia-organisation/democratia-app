@@ -13,13 +13,6 @@
         AJOUTER
     }
 
-    public enum Role
-    {
-        ADMINISTRATEUR,
-        DECIDEUR,
-        MEMBRE
-    }
-
     public enum Settings
     {
         Theme,
