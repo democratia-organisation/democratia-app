@@ -23,13 +23,14 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
         public PreferenceViewModel(ILocalizationService localizationService) 
         { 
             languages = ["Français","English (American)"];
-            themes = [localizationService.GetString("claire"), localizationService.GetString("sombre")];
+            themes = [localizationService.GetString("claire"), localizationService.GetString("sombre"), localizationService.GetString("system")];
             languagesDict = [];
             themesDict = [];
             languagesDict.Add(languages[0], "fr-FR");
             languagesDict.Add(languages[1], "en-US");
             themesDict.Add(themes[0], AppTheme.Light);
             themesDict.Add(themes[1], AppTheme.Dark);
+            themesDict.Add(themes[2], AppTheme.Unspecified);
         }
 
         [RelayCommand]

@@ -456,4 +456,7 @@
   <data name="errorCredential" xml:space="preserve">
     <value>Identifiant ou mot de passe incorrect</value>
   </data>
+  <data name="system" xml:space="preserve">
+    <value>Thème de l'appareil</value>
+  </data>
 </root>
