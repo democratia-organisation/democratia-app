@@ -1,0 +1,44 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "dotnet-format",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [ "format", "--verify-no-changes", "--include", "${staged}" ],
+      "include": [ "**/*.cs" ]
+    },
+    {
+      "name": "xaml-styler",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [ "xstyler", "-f", "${staged}" ],
+      "include": [ "**/*.xaml" ]
+    },
+    {
+      "name": "git-add-xaml",
+      "group": "pre-commit",
+      "command": "git",
+      "args": [ "add", "${staged}" ],
+      "include": [ "**/*.xaml" ]
+    },
+    {
+      "name": "commit-message-linter",
+      "group": "commit-msg",
+      "command": "dotnet",
+      "args": [ "husky", "exec", ".husky/csx/commit-lint.csx", "--args", "${args}" ]
+    },
+{
+  "name": "ci-dotnet-format",
+  "group": "ci",
+  "command": "dotnet",
+  "args": [ "format", "--verify-no-changes" ]
+},
+{
+  "name": "ci-xaml-styler",
+  "group": "ci",
+  "command": "dotnet",
+  "args": [ "xstyler", "-d", ".", "-r", "-p" ]
+}
+  ]
+}
