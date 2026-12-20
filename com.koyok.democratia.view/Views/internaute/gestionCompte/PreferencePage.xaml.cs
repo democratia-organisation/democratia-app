@@ -11,8 +11,9 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             BindingContext = viewModel;
             InitializeComponent();
             WeakReferenceMessenger.Default.Register<PreferenceViewModel.EventPreferecesSucess>
-            (this, async (r, m) => {
-                
+            (this, async (r, m) =>
+            {
+
                 bool veutChangerPreferencesMaintenant = await App.Current!.Windows[0].Page!.DisplayAlertAsync(AppResources.quitterApp, AppResources.ChangementOk, AppResources.quitterApp, AppResources.continuer)!;
                 if (veutChangerPreferencesMaintenant) Environment.Exit(0);
             });

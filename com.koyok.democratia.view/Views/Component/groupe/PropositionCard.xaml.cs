@@ -7,7 +7,7 @@ namespace com.koyok.democratia.UI.Component.groupe
     public partial class PropositionCard : ContentView
     {
         public static readonly BindableProperty OpenCommandProperty = BindableProperty.Create(
-            nameof(OpenCommand), typeof(ICommand), typeof(PropositionCard),defaultValue:default(ICommand),defaultBindingMode: BindingMode.TwoWay);
+            nameof(OpenCommand), typeof(ICommand), typeof(PropositionCard), defaultValue: default(ICommand), defaultBindingMode: BindingMode.TwoWay);
         public ICommand OpenCommand
         {
             get => (ICommand)GetValue(OpenCommandProperty);
@@ -24,12 +24,13 @@ namespace com.koyok.democratia.UI.Component.groupe
 
         public static readonly BindableProperty EnableLoupeProperty = BindableProperty.Create(
             nameof(EnableLoupe), typeof(bool), typeof(PropositionCard), defaultValue: true, defaultBindingMode: BindingMode.TwoWay);
-        
-        public bool EnableLoupe 
-        { get => (bool)GetValue(EnableLoupeProperty); 
-          set => SetValue(EnableLoupeProperty, value); 
+
+        public bool EnableLoupe
+        {
+            get => (bool)GetValue(EnableLoupeProperty);
+            set => SetValue(EnableLoupeProperty, value);
         }
-        
+
 
         public static readonly BindableProperty IsLoadingProperty = BindableProperty.Create(
             nameof(IsLoading), typeof(bool), typeof(PropositionCard), defaultValue: false, defaultBindingMode: BindingMode.TwoWay);

@@ -24,7 +24,7 @@ namespace com.koyok.democratia.Domain.UseCase
             }
             else
             {
-               return propositionRepository.TrierProposition(critere);
+                return propositionRepository.TrierProposition(critere);
             }
 
         }

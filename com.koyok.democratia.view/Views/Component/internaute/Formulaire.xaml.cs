@@ -5,7 +5,7 @@ namespace com.koyok.democratia.UI.Component.internaute;
 
 public partial class Formulaire : ContentView
 {
-	public static readonly BindableProperty UserProperty = BindableProperty.Create(
+    public static readonly BindableProperty UserProperty = BindableProperty.Create(
         nameof(User),
         typeof(Internaute),
         typeof(Formulaire),
@@ -52,7 +52,7 @@ public partial class Formulaire : ContentView
         set => SetValue(ActionTappedCommandProperty, value);
     }
     public Formulaire()
-	{
-		InitializeComponent();
-	}
+    {
+        InitializeComponent();
+    }
 }

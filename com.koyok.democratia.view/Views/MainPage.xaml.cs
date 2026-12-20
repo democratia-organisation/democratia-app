@@ -20,6 +20,6 @@ namespace com.koyok.democratia.UI
             var route = viewModel.isConnected ? $"/{nameof(HomePage)}" : $"/{nameof(LoginPage)}";
             await Shell.Current.GoToAsync(route);
         }
-        
+
     }
 }

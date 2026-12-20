@@ -11,7 +11,7 @@ using com.koyok.democratia.Extension;
 namespace com.koyok.democratia.UI.internaute.gestionCompte
 {
 
-    public partial class HomeGestionViewModel(ILocalizationService localizationService, 
+    public partial class HomeGestionViewModel(ILocalizationService localizationService,
         IInternauteRepository internauteRepository, INotificationRegistrationRepository? notificationRegistrationService) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
     {
         [ObservableProperty] public partial string? retourMessage { get; set; }
@@ -31,7 +31,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             weakReferenceMessenger.Send<EventDeconnexion, string>(SuceffulyEnum.Send.ToString());
         }
 
-        
+
         [RelayCommand]
         private async Task SupprimerCompte()
         {
@@ -62,7 +62,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
          => internaute = (Internaute)query["modele"] ?? Shell.Current?.AppContext.Internaute;
-        
+
 
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task NavigateTapped(string commande)

@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+	<PropertyGroup>
+		<TargetFramework>net11.0-browser</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnablePreviewFeatures>true</EnablePreviewFeatures>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Include="wwwroot\index.html" />
+	  <None Include="wwwroot\main.js" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Platform.Maui.Web" Version="0.9.4-beta" />
+		<PackageReference Include="Platform.Maui.Web.Essentials" Version="0.9.4-beta" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\com.koyok.democratia.view\com.koyok.democratia.view.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Program.cs">
+	    <ExcludeFromCurrentConfiguration>true</ExcludeFromCurrentConfiguration>
+	  </Compile>
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Évite le doublon de MauiMaterialAssets.ttf entre Syncfusion.Maui.Inputs et Syncfusion.Maui.Toolkit -->
+		<PackageReference Include="Syncfusion.Maui.Toolkit" Version="1.0.13" ExcludeAssets="contentFiles;build;buildTransitive" />
+	</ItemGroup>
+	<Target Name="DeduplicateMauiMaterialAssetsForWeb" BeforeTargets="_MauiWebStaticWebAssets">
+  <ItemGroup>
+    <_MauiMaterialFonts Include="@(MauiFont)" Condition="'%(Filename)%(Extension)' == 'MauiMaterialAssets.ttf'" />
+  </ItemGroup>
+  <PropertyGroup>
+    <_AllMaterialFonts>@(_MauiMaterialFonts)</_AllMaterialFonts>
+    <_FirstMaterialFont Condition="'$(_AllMaterialFonts)' != ''">$([System.String]::Copy('$(_AllMaterialFonts)').Split(';')[0])</_FirstMaterialFont>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_FirstMaterialFont)' != ''">
+    <MauiFont Remove="@(_MauiMaterialFonts)" />
+    <MauiFont Include="$(_FirstMaterialFont)" />
+  </ItemGroup>
+</Target>
+</Project>

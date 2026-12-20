@@ -45,7 +45,7 @@ namespace com.koyok.democratia.Lib
                         await SecureStorage.Default.SetAsync(SecureStorageKeys.is_refresh_key_fresh.ToString(), $"{false}");
                         return await base.SendAsync(clone, cancellationToken);
                     }
-                    
+
                     else if (message == "Entête incorrect" || message == "Utilisateur incorérent" || message == "La clé n'est pas la bonne")
                     {
                         HttpResponseMessage responseToken = await RefreshKeys(cancellationToken);

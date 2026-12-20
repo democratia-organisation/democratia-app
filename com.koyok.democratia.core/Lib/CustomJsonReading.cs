@@ -7,7 +7,7 @@ namespace com.koyok.democratia.Lib
 
     public class CustomDateTimeConverter : JsonConverter<DateTime>
     {
-        
+
         private readonly string _format = "yyyy-MM-dd HH:mm:ss";
 
         public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

@@ -11,9 +11,9 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
 
     public class InternauteRemoteToDomain : IRemoteToDomain
     {
-        public IModel Mapping(string source) 
+        public IModel Mapping(string source)
         {
-            var remoteSource =  JsonSerializer.Deserialize<InternauteRemoteSource>(source)!;
+            var remoteSource = JsonSerializer.Deserialize<InternauteRemoteSource>(source)!;
             var internaute = new Internaute(
                 remoteSource.id_internaute,
                 remoteSource.nom_internaute,
@@ -28,7 +28,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
 
     public class PropositionRemoteToDomain : IRemoteToDomain
     {
-        public IModel Mapping(string source) 
+        public IModel Mapping(string source)
         {
             var remoteSource = JsonSerializer.Deserialize<PropositionRemoteSource>(source)!;
             var proposition = new Proposition(
@@ -47,7 +47,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
 
     public class ThematiqueRemoteToDomain : IRemoteToDomain
     {
-        public IModel Mapping(string source) 
+        public IModel Mapping(string source)
         {
             var remoteSource = JsonSerializer.Deserialize<ThematiqueRemoteSource>(source)!;
             var thematique = new Thematique(
@@ -62,7 +62,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
 
     public class GroupeRemoteToDomain : IRemoteToDomain
     {
-        public IModel Mapping(string source) 
+        public IModel Mapping(string source)
         {
             var remoteSource = JsonSerializer.Deserialize<GroupeRemoteSource>(source)!;
             var groupe = new Groupe(
@@ -83,7 +83,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
 
     public class CommentaireRemoteToDomain : IRemoteToDomain
     {
-        public IModel Mapping(string source) 
+        public IModel Mapping(string source)
         {
             var remoteSource = JsonSerializer.Deserialize<CommentaireRemoteSource>(source);
             var commentaire = new Commentaire(

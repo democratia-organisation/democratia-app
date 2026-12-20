@@ -9,7 +9,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
     public class InternauteLocalRepository(DataBaseCreation<InternauteLocalSource> databaseConnexion, ILocalToDomain domain)
         : LocalBaseRepository<InternauteLocalSource>(databaseConnexion, domain), IInternauteRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             var internaute = ((Internaute)parameters![0]!);
             var localInternaute = (InternauteLocalSource)this.localToDomain.ReversMapping(internaute);

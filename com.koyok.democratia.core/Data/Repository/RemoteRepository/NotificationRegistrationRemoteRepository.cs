@@ -12,8 +12,8 @@ using System.Text.Json;
 
 namespace com.koyok.democratia.Data.Repository.RemoteRepository;
 
-public class NotificationRegistrationRemoteRepository(HttpClient client, IRemoteToDomain remoteToDomain) : 
-    RemoteBaseRepository(client, remoteToDomain) , INotificationRegistrationRepository
+public class NotificationRegistrationRemoteRepository(HttpClient client, IRemoteToDomain remoteToDomain) :
+    RemoteBaseRepository(client, remoteToDomain), INotificationRegistrationRepository
 {
     const string RequestUrl = "notifications";
     private static string PATHDEVICE = Path.Combine(FileSystem.Current.AppDataDirectory, "device.json");
@@ -52,11 +52,11 @@ public class NotificationRegistrationRemoteRepository(HttpClient client, IRemote
             deviceInstallation = remoteToDomain.Mapping(devicestring) as DeviceInstallation;
         }
         else
-         deviceInstallation = DeviceInstallationService?.GetDeviceInstallation(tags);
+            deviceInstallation = DeviceInstallationService?.GetDeviceInstallation(tags);
         string? idInternaute = await SecureStorage.Default.GetAsync(SecureStorageKeys.IdInternaute.ToString());
         if (idInternaute == null) return;
 
-        HttpResponseMessage response; 
+        HttpResponseMessage response;
         try
         {
             response = await client!.PatchAsync($"{RequestUrl}/{idInternaute}/{deviceInstallation!.InstallationId}", new StringContent(JsonSerializer.Serialize(deviceInstallation), Encoding.UTF8, "application/json"));

@@ -17,9 +17,9 @@ namespace com.koyok.democratia.Domain.UseCase
             if (mailValide)
             {
                 await Verification.HasherMotDePasse(internaute!);
-                bool reponse = type == TypeGestion.AJOUTER ? 
+                bool reponse = type == TypeGestion.AJOUTER ?
                     await repository?.CreateModelAsync(internaute)! : await repository?.UpdateModelAsync(internaute!)!;
-                if (!reponse) throw new System.Exception(); 
+                if (!reponse) throw new System.Exception();
             }
             else throw new CompteExistantException();
         }
@@ -27,7 +27,7 @@ namespace com.koyok.democratia.Domain.UseCase
         private async Task<bool> VerifierMailDoublon(Internaute internaute)
         {
             return await repository?.DoublonEmailAsync(internaute!.courriel!)!;
-            
+
         }
 
     }

@@ -12,7 +12,7 @@ namespace com.koyok.democratia.Domain.Repository
         public Task<List<IModel>> GetModelAsync(params object?[] parameters);
 
         public Task<bool> CreateModelAsync(params object?[]? parameters);
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters);
+        public Task<bool> UpdateModelAsync(params object?[]? parameters);
         public Task<bool> DeleteModelAsync(params object?[]? parameters);
         public Task<byte[]?> GetImageAsync(params object?[]? parameters);
         public Task<bool> UploadImage(Guid? id, string filePath);
@@ -48,7 +48,7 @@ namespace com.koyok.democratia.Domain.Repository
 
     public interface ICommentaireRepository : IRepository
     {
-        
+
     }
 
     public interface INotificationRegistrationRepository

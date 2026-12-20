@@ -8,7 +8,7 @@ using System.Text.Json;
 
 namespace com.koyok.democratia.Data.Repository.RepositoryImpl
 {
-    internal class CommentaireRepository(CommentaireRemoteRepository remote, CommentaireLocalRepository localBaseRepository) 
+    internal class CommentaireRepository(CommentaireRemoteRepository remote, CommentaireLocalRepository localBaseRepository)
         : BaseRepository<CommentaireLocalSource>(remote, localBaseRepository), ICommentaireRepository
     {
         public Task<bool> CreateModelAsync(params object?[]? parameters)
@@ -24,12 +24,12 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         public async Task<List<IModel>> GetModelAsync(params object?[] parameters)
         {
             var internaute = (Internaute)parameters![2]!;
-            List<Commentaire> commentaires = [..(await remote.GetModelAsync(parameters)).Cast<Commentaire>()];
+            List<Commentaire> commentaires = [.. (await remote.GetModelAsync(parameters)).Cast<Commentaire>()];
             commentaires.ForEach(commentaire => commentaire.himself = commentaire.idInternaute == internaute.idInternaute);
-            return [..commentaires.Cast<IModel>()];
+            return [.. commentaires.Cast<IModel>()];
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

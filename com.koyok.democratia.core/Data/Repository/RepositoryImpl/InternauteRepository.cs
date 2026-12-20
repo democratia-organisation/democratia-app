@@ -8,16 +8,16 @@ using System.Collections;
 namespace com.koyok.democratia.Data.Repository.RepositoryImpl
 {
     public class InternauteRepository(InternauteRemoteRepository remote, InternauteLocalRepository local)
-        : BaseRepository<InternauteLocalSource>(remote,local), IInternauteRepository
+        : BaseRepository<InternauteLocalSource>(remote, local), IInternauteRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             return await remote.CreateModelAsync(parameters);
         }
 
         public async Task<List<IModel>> GetModelAsync(params object?[] parameters)
         {
-            
+
             return await remote.GetModelAsync(parameters);
         }
 

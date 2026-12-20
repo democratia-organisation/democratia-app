@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace com.koyok.democratia.Lib
 {
-    
+
     public record class PropositionPoulariteComparer() : IEqualityComparer<Proposition>
     {
         public bool Equals(Proposition? x, Proposition? y)

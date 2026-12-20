@@ -3,9 +3,9 @@
 namespace com.koyok.democratia.Data.DataSource.Remote
 {
     [method: JsonConstructor]
-    public partial class GroupeRemoteSource(Guid? id_groupe, 
-        string? nom_groupe, 
-        string? couleur_groupe, 
+    public partial class GroupeRemoteSource(Guid? id_groupe,
+        string? nom_groupe,
+        string? couleur_groupe,
         string? image, float? budget,
         int? nbj_dft_vote,
         int? nbj_dft_discuss,
@@ -22,6 +22,6 @@ namespace com.koyok.democratia.Data.DataSource.Remote
         public bool? is_admin { get; set; } = is_admin;
         public int? image_size { get; set; } = image_size;
 
-        public GroupeRemoteSource() : this(null,null,null,null,null,null,null,null,null,null) { }
+        public GroupeRemoteSource() : this(null, null, null, null, null, null, null, null, null, null) { }
     }
 }

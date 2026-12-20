@@ -17,14 +17,14 @@ namespace UITests
 
         public AppiumSetup()
         {
-            
+
             AppiumServerHelper.StartAppiumLocalServer();
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             options = new AppiumOptions
             {
                 AutomationName = "windows",
                 PlatformName = "Windows",
-                App = Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\..\com.koyok.democratia.view\bin\Debug\net10.0-windows10.0.19041.0\win-x64\com.koyok.democratia.view.exe"))
+                App = Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\..\com.koyok.democratia.view\bin\Debug\net11.0-windows10.0.19041.0\win-x64\com.koyok.democratia.view.exe"))
             };
             options.AddAdditionalAppiumOption("unicodeKeyboard", true);
             options.AddAdditionalAppiumOption("resetKeyboard", true);

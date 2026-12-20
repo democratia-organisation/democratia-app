@@ -13,7 +13,7 @@ namespace UITests.UI.groupe
         {
         }
 
-        
+
         [Theory(DisplayName = "Trie les propostions selon un critère donnée")]
         [InlineData("popularite")]
         [InlineData("prix")]
@@ -37,13 +37,13 @@ namespace UITests.UI.groupe
         [Fact]
         public void NePasTrierPropositionSiNonDecideur()
         {
-            RentrerDanUnGroupe("Groupe AéroParis","sophie.lemoine@example.com");
+            RentrerDanUnGroupe("Groupe AéroParis", "sophie.lemoine@example.com");
             AppiumElement? bouttonTrie = FindUIElement("criterePicker");
             Assert.Null(bouttonTrie);
         }
 
         [Fact]
-        public void ModifierProposition() 
+        public void ModifierProposition()
         {
             RentrerDanUnGroupe("Groupe AéroParis");
             ReadOnlyCollection<AppiumElement>? proposition = FindUIElements("loupePropositionImageButton");
@@ -60,19 +60,19 @@ namespace UITests.UI.groupe
         }
 
         [Fact]
-        public void GroupeSansProposition() 
+        public void GroupeSansProposition()
         {
             ChangerLanguage("en-US");
             RentrerDanUnGroupe("theme");
             AppiumElement? messageTexte = FindUIElement("groupeSansPropositionLabel");
             Assert.NotNull(messageTexte);
-            Assert.Equal(AppResources.groupeSansProposition,messageTexte.Text);
+            Assert.Equal(AppResources.groupeSansProposition, messageTexte.Text);
         }
 
         [Theory(DisplayName = "Ne pas trier des fonction dont une proposition n'a pas de valeur pour le critère donnée")]
         [InlineData("popularite")]
         [InlineData("like")]
-        public void PropositionSansDonneDeCriteres(string nomCritere) 
+        public void PropositionSansDonneDeCriteres(string nomCritere)
         {
             RentrerDanUnGroupe("groupeBis");
             ReadOnlyCollection<AppiumElement> propositions = FindUIElements("loupeImageButton")!;

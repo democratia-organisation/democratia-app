@@ -2,7 +2,7 @@
 using Xunit;
 using Xunit.Abstractions;
 
-[assembly: TestCollectionOrderer(nameof(PriorityCollectionOrderer),"UITests.Shared")]
+[assembly: TestCollectionOrderer(nameof(PriorityCollectionOrderer), "UITests.Shared")]
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 namespace UITests
 {

@@ -8,7 +8,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
     internal class ThematiqueLocalRepository(DataBaseCreation<ThematiqueLocalSource> databaseConnexion, ILocalToDomain domain)
         : LocalBaseRepository<ThematiqueLocalSource>(databaseConnexion, domain), IThematiqueRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
 
@@ -25,7 +25,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
 
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

@@ -16,5 +16,5 @@ namespace com.koyok.democratia.Data.DataSource.Remote
         public int id_role { get; set; } = id_role;
         public Guid id_internaute { get; set; } = id_internaute;
     }
-        
+
 }

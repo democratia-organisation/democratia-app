@@ -11,14 +11,14 @@ using com.koyok.democratia.Domain.UseCase;
 
 namespace com.koyok.democratia.UI.internaute.gestionCompte
 {
-    public partial class ModifierGestionViewModel(InsertionCompteUseCase? useCase) 
+    public partial class ModifierGestionViewModel(InsertionCompteUseCase? useCase)
         : ObservableObject, INotifyPropertyChanged, IQueryAttributable
     {
         private Internaute? internaute;
-        [ObservableProperty] public partial string? retourMessage {get; set; }
+        [ObservableProperty] public partial string? retourMessage { get; set; }
         [ObservableProperty] public partial Internaute? tempInternaute { get; set; } = new();
-        [ObservableProperty] public partial string? password {get; set; }
-        [ObservableProperty] public partial string? email {get; set; }
+        [ObservableProperty] public partial string? password { get; set; }
+        [ObservableProperty] public partial string? email { get; set; }
         private readonly InsertionCompteUseCase? _useCase = useCase;
 
         [RelayCommand]
@@ -33,7 +33,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
                 RecupererInformations();
                 await _useCase!.InsertAsync(TypeGestion.MODIFIER, internaute!);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 retourMessage = Shell.Current?.AppContext.Mapper!.MappingException(ex);
             }
@@ -49,7 +49,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             try
             {
                 internaute!.courriel = Merge(internaute.courriel, email);
-                if(!string.IsNullOrWhiteSpace(password)) internaute!.tempMDP = Merge(internaute.tempMDP, password);
+                if (!string.IsNullOrWhiteSpace(password)) internaute!.tempMDP = Merge(internaute.tempMDP, password);
             }
             catch
             {
@@ -58,12 +58,12 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             }
         }
 
-        private static string? Merge(string? baseValue, string? newValue) 
+        private static string? Merge(string? baseValue, string? newValue)
             => string.IsNullOrWhiteSpace(newValue) ? baseValue : newValue;
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
          => internaute = (Internaute)query["modele"] ?? Shell.Current?.AppContext.Internaute;
-        
+
 
         public record EventModificationSuccessSender() { }
     }

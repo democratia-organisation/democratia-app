@@ -6,11 +6,11 @@ namespace UITests.UI.internaute
     [CollectionPriority(2)]
     public class HomePageTest : BaseTest
     {
-        public HomePageTest() 
+        public HomePageTest()
         {
-            SeConnecter("sophie.lemoine@example.com","root");
+            SeConnecter("sophie.lemoine@example.com", "root");
         }
-    
+
         protected override void PresenceElements()
         {
             Assert.NotNull(FindUIElement("monGroupeLabel"));

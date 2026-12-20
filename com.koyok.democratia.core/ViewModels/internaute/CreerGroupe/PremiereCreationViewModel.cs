@@ -25,7 +25,7 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
         [ObservableProperty] public partial bool afficheCollectionView { get; set; } = false;
         private readonly IThematiqueRepository? repository = repository;
         private List<Thematique>? thematiquesExistantes = [];
-        private Internaute? internaute; 
+        private Internaute? internaute;
 
 
         private List<Thematique> thematiquesNouvelles { get; set; } = [];
@@ -58,7 +58,7 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
                         return;
                     }
                 }
-                catch (Exception ex) 
+                catch (Exception ex)
                 {
                     erreurMessage = Shell.Current!.AppContext.Mapper!.MappingException(ex, ex.Message ?? "");
                 }
@@ -67,12 +67,12 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
                 {
                     bool created = await repository!.CreateModelAsync(item);
                     if (!created) throw new Exception();
-                    List<Thematique> thematiques = [..(await repository.GetModelAsync()).Cast<Thematique>()];
+                    List<Thematique> thematiques = [.. (await repository.GetModelAsync()).Cast<Thematique>()];
                     item.idThematique = thematiques.Last().idThematique;
                 }
 
                 await Shell.Current.GoToAsync(commande, new ShellNavigationQueryParameters
-                { 
+                {
                     { "groupe",  groupe},
                     { "thematique", thematiquesRetenues },
                     { "internaute",internaute! }
@@ -87,7 +87,7 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
         private void PrendreThematiqueSelectionnee()
         {
             // quand ThematiquesAffiches est modifié, CollectionView.SelectedItem est mis à null, donc ThematiqueSelectionnee est null
-            if (thematiqueSelectionnee  is not null ) 
+            if (thematiqueSelectionnee is not null)
             {
                 AjoutThematique(thematiqueSelectionnee);
                 thematiquesExistantes!.Remove(thematiqueSelectionnee);
@@ -97,10 +97,10 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
         }
 
         [RelayCommand]
-        private void AfficherThematiquesMatch() 
+        private void AfficherThematiquesMatch()
         {
 
-            if(!string.IsNullOrWhiteSpace(thematique) && !afficheCollectionView) afficheCollectionView = true;
+            if (!string.IsNullOrWhiteSpace(thematique) && !afficheCollectionView) afficheCollectionView = true;
             else if (string.IsNullOrWhiteSpace(thematique) && afficheCollectionView) afficheCollectionView = false;
             string texteRecherche = thematique?.ToLower() ?? string.Empty;
             var thematiquesFiltrees = thematiquesExistantes!.Where(t => (bool)t.nomThematique?.ToLower()?.Contains(texteRecherche)!).ToList();
@@ -120,14 +120,14 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
 
         public async Task RemplirThematique()
         {
-            List<Thematique> thematiques = [..(await repository!.GetModelAsync()).Cast<Thematique>()];
+            List<Thematique> thematiques = [.. (await repository!.GetModelAsync()).Cast<Thematique>()];
             thematiques.ForEach(t => thematiquesExistantes!.Add(t));
-            thematiquesAffiches = [..thematiquesExistantes!];
+            thematiquesAffiches = [.. thematiquesExistantes!];
         }
 
         public async void ApplyQueryAttributes(IDictionary<string, object> query)
             => internaute = (Internaute)query["modele"] ?? Shell.Current?.AppContext.Internaute;
-        
-        
+
+
     }
 }

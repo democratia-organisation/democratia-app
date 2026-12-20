@@ -8,7 +8,7 @@ namespace UITests.UI.internaute.CreerGroupe
     [CollectionPriority(3)]
     public class PremierePageTest : BaseTest
     {
-        public PremierePageTest() 
+        public PremierePageTest()
         {
             SeConnecter("sophie.lemoine@example.com", "root");
             FindUIElement("creerGroupeButton")?.Click();
@@ -37,7 +37,7 @@ namespace UITests.UI.internaute.CreerGroupe
             string[] textes = [nomGroupe, nbjDiscuss, nbjVote, budget];
             for (int i = 0; i < entries.Count; i++)
                 entries[i].SendKeys(textes[i]);
-            
+
             searchBar.SendKeys("environnement");
 
             AppiumElement? themeEntry = FindUIElement("themeEntry");
@@ -74,9 +74,9 @@ namespace UITests.UI.internaute.CreerGroupe
         }
     }
 
-    public class  ParemetreCreationGroupe<t1, t2, t3, t4,t5> : TheoryData
+    public class ParemetreCreationGroupe<t1, t2, t3, t4, t5> : TheoryData
     {
-        public void Add(string nomGroupe, string nbjDiscuss, string nbjVote, string budget,string errorMessage)
+        public void Add(string nomGroupe, string nbjDiscuss, string nbjVote, string budget, string errorMessage)
         {
             AddRow(nomGroupe, nbjDiscuss, nbjVote, budget, errorMessage);
         }
@@ -91,8 +91,8 @@ namespace UITests.UI.internaute.CreerGroupe
             Add("clairvoyance", "", "5", "300", AppResources.errorUnknowEmptyFieldMessage);
             Add("clairvoyance", "10", "", "300", AppResources.errorUnknowEmptyFieldMessage);
             Add("clairvoyance", "10", "5", "", AppResources.errorUnknowEmptyFieldMessage);
-            Add("clairvoyance", "10", "5", "50" , AppResources.erreurThematiqueBudget);
+            Add("clairvoyance", "10", "5", "50", AppResources.erreurThematiqueBudget);
         }
-        
+
     }
 }

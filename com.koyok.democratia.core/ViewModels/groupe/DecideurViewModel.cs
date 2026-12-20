@@ -8,7 +8,7 @@ using com.koyok.democratia.Extension;
 
 namespace com.koyok.democratia.UI.groupe
 {
-    public partial class DecideurViewModel() 
+    public partial class DecideurViewModel()
         : ObservableObject, INotifyPropertyChanged, IQueryAttributable
     {
         [ObservableProperty] public partial bool isRefreshing { get; set; } = false;
@@ -38,14 +38,14 @@ namespace com.koyok.democratia.UI.groupe
         [RelayCommand]
         private async Task ChargerThematiquesAsync()
         {
-            
+
         }
 
         [RelayCommand]
         private void RechargeThematiques()
         {
             cursor += 1;
-            
+
         }
     }
 }

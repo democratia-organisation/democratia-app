@@ -16,7 +16,7 @@ namespace com.koyok.democratia.WinUI
         {
             SystemIdentificationInfo systemId = SystemIdentification.GetSystemIdForPublisher();
 
-            
+
             if (systemId.Source != SystemIdentificationSource.None)
             {
                 byte[] idBytes = systemId.Id.ToArray();

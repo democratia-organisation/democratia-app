@@ -16,7 +16,7 @@ namespace UITests.UI
         // /!\ on ne teste que la présence d'un élément UI car la présence du comtenu du texte est déjà
         // testé dans les test du vue modèle
 
-        
+
         protected override void PresenceElements()
         {
             ReadOnlyCollection<AppiumElement> appiumElements = FindUIElements("Entry")!;
@@ -46,13 +46,13 @@ namespace UITests.UI
         public void NavigationPageErrorTest(string adresseMail, string motDePasse, string errorMessage)
         {
             Assert.False(SeConnecter(adresseMail, motDePasse));
-            Assert.Equal(errorMessage,FindUIElement("errorMessageLabel")!.Text);
+            Assert.Equal(errorMessage, FindUIElement("errorMessageLabel")!.Text);
         }
 
-        
+
     }
 
-    public class ParameterNaviagation<T1, T2,T3> : TheoryData
+    public class ParameterNaviagation<T1, T2, T3> : TheoryData
     {
         public void Add(string adresseMail, string motDePasse, string errorMessage)
         {

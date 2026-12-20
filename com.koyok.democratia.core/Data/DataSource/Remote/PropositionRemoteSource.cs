@@ -10,7 +10,7 @@ namespace com.koyok.democratia.Data.DataSource.Remote
         public string? description_proposition { get; private set; } = description_proposition;
         public string? date_publication { get; private set; } = date_publication;
         public float? budget { get; private set; } = budget;
-        public int? nb_signalement { get; private set; } = nb_signalement; 
+        public int? nb_signalement { get; private set; } = nb_signalement;
         public int? id_thematique { get; private set; } = id_thematique;
         public Guid? id_groupe { get; private set; } = id_groupe;
 

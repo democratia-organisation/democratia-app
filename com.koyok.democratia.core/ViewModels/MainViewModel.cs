@@ -30,15 +30,16 @@ namespace com.koyok.democratia.UI
                     Internaute? internaute = await useCase.Authenticate(identifiant, motDePasse);
                     isConnected = internaute != null;
                     await SecureStorage.Default.SetAsync(SecureStorageKeys.isConnected.ToString(), $"{isConnected}");
-                    if(isConnected) Shell.Current.AppContext.Internaute = internaute;
+                    if (isConnected) Shell.Current.AppContext.Internaute = internaute;
                 }
-                catch(TooManyRequestException)
+                catch (TooManyRequestException)
                 {
                     throw;
                 }
-                catch (Exception) {
+                catch (Exception)
+                {
                     SecureStorage.Default.RemoveAll();
-                }   
+                }
             }
         }
     }
