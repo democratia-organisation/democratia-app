@@ -1,5 +1,5 @@
-﻿using Microsoft.Maui.Essentials.Web;
-using Microsoft.Maui.Hosting;
+﻿using com.koyok.democratia.Lib;
+using Microsoft.Maui.Essentials.Web;
 using Microsoft.Maui.Platform.Web;
 using Microsoft.Maui.Platform.Web.Hosting;
 
@@ -14,6 +14,7 @@ namespace com.koyok.democratia.web
                 .UseMauiAppWeb<App>()
                 .UseWebEssentials()
                 .ConfigureSharedApp();
+            builder.Services.AddSingleton<IRefreshTokenVault, WebRefreshTokenVault>();
 
             return builder.Build();
         }

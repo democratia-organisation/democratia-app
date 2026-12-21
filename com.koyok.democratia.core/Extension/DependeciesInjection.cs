@@ -6,6 +6,7 @@ using com.koyok.democratia.Data.Repository.LocalRepository;
 using com.koyok.democratia.Data.Repository.RepositoryImpl;
 using com.koyok.democratia.Domain.Repository;
 using com.koyok.democratia.Domain.UseCase;
+using com.koyok.democratia.Lib;
 using com.koyok.democratia.UI;
 using com.koyok.democratia.UI.groupe;
 using com.koyok.democratia.UI.internaute;
@@ -61,7 +62,7 @@ namespace com.koyok.democratia.Extension
 
             public IServiceCollection AddUsesCases()
             {
-                services.AddSingleton<AuthenticateUseCase>();
+                services.AddSingleton<AuthenticateUseCase>(s => new(s.GetService<IHttpClientFactory>()!, s.GetService<IRefreshTokenVault>()!, s.GetServices<IRemoteToDomain>().OfType<InternauteRemoteToDomain>().FirstOrDefault()!));
                 services.AddSingleton<CreerGroupeUseCase>();
                 services.AddSingleton<DeterminateRoleUseCase>();
                 services.AddSingleton<InsertionCompteUseCase>();

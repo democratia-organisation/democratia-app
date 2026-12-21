@@ -47,6 +47,7 @@ namespace com.koyok.democratia
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
             builder.Services.AddSingleton<ILocalizationService, LocalizationService>();
+            builder.Services.AddSingleton<IRefreshTokenVault, NativeRefreshTokenVault>();
             builder.Services.AddServices();
             builder.Services.AddRemoteRepositories();
             builder.SetUrl();

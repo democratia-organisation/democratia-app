@@ -1,59 +1,178 @@
-﻿using com.koyok.democratia.Lib;
+﻿
+using com.koyok.democratia.Data.DataSource.Remote;
+using com.koyok.democratia.Data.Mapper.RemoteToDomain;
 using com.koyok.democratia.Domain.Exception;
 using com.koyok.democratia.Domain.Models;
-using com.koyok.democratia.Domain.Repository;
-using com.koyok.democratia.Domain.Utils;
-using Microsoft.Maui.Storage;
-using System.Diagnostics;
+using com.koyok.democratia.Lib;
+using System.Net;
+using System.Text.Json;
 
 namespace com.koyok.democratia.Domain.UseCase
 {
-    public class AuthenticateUseCase(IInternauteRepository repository)
+    public sealed class AuthenticateUseCase(IHttpClientFactory httpClientFactory, IRefreshTokenVault refreshTokenVault, IRemoteToDomain mapper)
     {
-        private readonly IInternauteRepository internauteRepository = repository;
+        private readonly IHttpClientFactory _httpClientFactory = httpClientFactory;
+        private readonly IRefreshTokenVault _refreshTokenVault = refreshTokenVault;
+        private readonly SemaphoreSlim _refreshLock = new(1, 1);
 
-        public async Task<Internaute?> Authenticate(string adresseMail, string motDePasse)
+        public string? AccessToken { get; private set; }
+        public Internaute? CurrentInternaute { get; private set; }
+        public bool Isuserenticated => !string.IsNullOrEmpty(AccessToken);
+
+        public async Task<Internaute?> Authenticate(
+            string adresseMail,
+            string motDePasse,
+            CancellationToken ct = default)
         {
-            string? stringTime = await SecureStorage.Default.GetAsync(SecureStorageKeys.LastLogin.ToString());
-            if (stringTime is not null)
-            {
-                TimeSpan span = DateTime.UtcNow - DateTime.Parse(stringTime);
-                if (span.Days > 7)
-                {
-                    SecureStorage.Default.Remove(SecureStorageKeys.email.ToString());
-                    SecureStorage.Default.Remove(SecureStorageKeys.MotDePasseInternaute.ToString());
-                    await SecureStorage.Default.SetAsync(SecureStorageKeys.LastLogin.ToString(), DateTime.Now.ToString("U"));
-                    return null;
-                }
-            }
-            Task adresseMailTask = SecureStorage.Default.SetAsync(SecureStorageKeys.email.ToString(), adresseMail);
+            using var request = CreateRequest(HttpMethod.Post, "users/login");
+            request.Content = JsonContent.Create(new LoginRequest(adresseMail, motDePasse));
 
-            Task motDePasseTask = SecureStorage.Default.SetAsync(SecureStorageKeys.MotDePasseInternaute.ToString(), motDePasse);
-            List<Internaute> listeInformation = [];
-            Task listeRun = Task.Run(async () => listeInformation = [.. (await internauteRepository?.GetModelAsync(adresseMail, motDePasse)!).Cast<Internaute>()]);
-            await Task.WhenAll(adresseMailTask, motDePasseTask, listeRun);
-            if (listeInformation.Count == 0) throw new CredentialException();
-            var internaute = listeInformation[0];
-            await SecureStorage.Default.SetAsync(SecureStorageKeys.IdInternaute.ToString(), internaute!.idInternaute.ToString()!);
-            string motDePasseHash = internaute!.hashageMDP!;
-            bool estAuthetifie;
-#if DEBUG
-            if (motDePasseHash != "root")
-            // les mots de passe avec le mot root ne vont pas dans tempMDP pour éviter une erreur
+            var client = CreateBrutClient();
+            using var response = await client.SendAsync(request, ct);
+
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
             {
-                internaute!.tempMDP = motDePasse; // utilisation de internaute.tempMDP car son set vérifie le format du mot de passe
-                bool hashedPasswordIsNotEqual = !await Verification.VerifierMotDePasseUtilisateur(internaute!.tempMDP!, motDePasseHash);
-                estAuthetifie = hashedPasswordIsNotEqual;
+                int retrySeconds = (int)(response.Headers.RetryAfter?.Delta?.TotalSeconds ?? 60);
+                throw new TooManyRequestException(retrySeconds);
+            }
+
+            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.BadRequest)
+                throw new CredentialException();
+
+            if (!response.IsSuccessStatusCode)
+                throw new ConnexionErrorException();
+
+            var user = await response.Content.ReadFromJsonAsync<AuthResponse>(ct)
+                ?? throw new ConnexionErrorException();
+
+            await ApplySessionAsync(user);
+            return CurrentInternaute;
+        }
+
+        public async Task<bool> TryRestoreSessionAsync(CancellationToken ct = default)
+        {
+            await _refreshLock.WaitAsync(ct);
+            try
+            {
+                using var request = CreateRequest(HttpMethod.Post, "users/refresh");
+
+                if (!OperatingSystem.IsBrowser())
+                {
+                    string? storedRefresh = await _refreshTokenVault.GetAsync();
+                    if (string.IsNullOrEmpty(storedRefresh))
+                    {
+                        ClearLocalState();
+                        return false;
+                    }
+
+                    request.Content = JsonContent.Create(new RefreshRequest(storedRefresh));
+                }
+                // Sur Web : aucun corps à envoyer, le navigateur joint automatiquement le cookie HttpOnly
+
+                var client = CreateBrutClient();
+                using var response = await client.SendAsync(request, ct);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    ClearLocalState();
+                    _refreshTokenVault.Clear();
+                    return false;
+                }
+
+                var user = await response.Content.ReadFromJsonAsync<AuthResponse>(ct);
+                if (user is null || string.IsNullOrEmpty(user.AccessToken))
+                {
+                    ClearLocalState();
+                    return false;
+                }
+
+                await ApplySessionAsync(user);
+                return true;
+            }
+            catch
+            {
+                ClearLocalState();
+                return false;
+            }
+            finally
+            {
+                _refreshLock.Release();
+            }
+        }
+
+        public async Task LogoutAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                using var request = CreateRequest(HttpMethod.Post, "users/logout");
+
+                if (!OperatingSystem.IsBrowser())
+                {
+                    string? storedRefresh = await _refreshTokenVault.GetAsync();
+                    if (!string.IsNullOrEmpty(storedRefresh))
+                        request.Content = JsonContent.Create(new RefreshRequest(storedRefresh));
+                }
+
+                var client = CreateBrutClient();
+                using var _ = await client.SendAsync(request, ct);
+            }
+            catch
+            {
+                // On nettoie toujours l'état local même si le serveur est injoignable
+            }
+            finally
+            {
+                ClearLocalState();
+                _refreshTokenVault.Clear();
+            }
+        }
+
+        private async Task ApplySessionAsync(AuthResponse user)
+        {
+            AccessToken = user.AccessToken;
+            CurrentInternaute = (Internaute)mapper.Mapping(JsonSerializer.Serialize(user.Internaute));
+
+            // Sur natif uniquement : stocke le nouveau refresh token (rotation)
+            if (!OperatingSystem.IsBrowser() && !string.IsNullOrEmpty(user.RefreshToken))
+            {
+                await _refreshTokenVault.SetAsync(user.RefreshToken);
+            }
+        }
+
+        private void ClearLocalState()
+        {
+            AccessToken = null;
+            CurrentInternaute = null;
+        }
+
+        private HttpClient CreateBrutClient()
+        {
+            var client = _httpClientFactory.CreateClient("ClientBrut");
+#if DEBUG
+            client.Timeout = TimeSpan.FromMinutes(5);
+#else
+            client.Timeout = TimeSpan.FromSeconds(10);
+#endif
+            return client;
+        }
+
+        private static HttpRequestMessage CreateRequest(HttpMethod method, string relativeUrl)
+        {
+            var request = new HttpRequestMessage(method, relativeUrl);
+
+            if (OperatingSystem.IsBrowser())
+            {
+                request.Options.Set(
+                    new HttpRequestOptionsKey<IDictionary<string, object>>("WebAssemblyFetchOptions"),
+                    new Dictionary<string, object> { ["credentials"] = "include" });
             }
             else
-                estAuthetifie = motDePasseHash == motDePasse;
-#elif !DEBUG
-            internaute!.tempMDP = motDePasse;
-            estAuthetifie = !await Verification.VerifierMotDePasseUtilisateur(internaute!.tempMDP!, motDePasseHash);
-#endif
-            if (!estAuthetifie) throw new CredentialException();
-            await SecureStorage.Default.SetAsync(SecureStorageKeys.LastLogin.ToString(), DateTime.Now.ToString("U"));
-            return internaute;
+            {
+                request.Headers.Add("X-Client-Platform", "native");
+            }
+
+            return request;
         }
+
     }
 }

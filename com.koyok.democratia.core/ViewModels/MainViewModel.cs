@@ -1,17 +1,15 @@
 ﻿using com.koyok.democratia.Lib;
+using com.koyok.democratia.Domain.Exception;
 using com.koyok.democratia.Domain.Models;
-using com.koyok.democratia.Domain.UseCase;
 using com.koyok.democratia.Extension;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Controls;
-using Microsoft.Maui.Storage;
-using System.ComponentModel;
-using com.koyok.democratia.Domain.Exception;
+using com.koyok.democratia.Domain.UseCase;
 
 namespace com.koyok.democratia.UI
 {
-    public partial class MainViewModel(AuthenticateUseCase useCase) : ObservableObject, INotifyPropertyChanged
+    public partial class MainViewModel(AuthenticateUseCase useCase) : ObservableObject
     {
         [ObservableProperty]
         public partial bool isConnected { get; set; }
@@ -19,27 +17,21 @@ namespace com.koyok.democratia.UI
         [RelayCommand]
         private async Task Connect()
         {
-            string? identifiant = await SecureStorage.Default.GetAsync(SecureStorageKeys.email.ToString());
-            string? motDePasse = await SecureStorage.Default.GetAsync(SecureStorageKeys.MotDePasseInternaute.ToString());
-            if (identifiant is null || motDePasse is null)
-                isConnected = false;
-            else
+            try
             {
-                try
-                {
-                    Internaute? internaute = await useCase.Authenticate(identifiant, motDePasse);
-                    isConnected = internaute != null;
-                    await SecureStorage.Default.SetAsync(SecureStorageKeys.isConnected.ToString(), $"{isConnected}");
-                    if (isConnected) Shell.Current.AppContext.Internaute = internaute;
-                }
-                catch (TooManyRequestException)
-                {
-                    throw;
-                }
-                catch (Exception)
-                {
-                    SecureStorage.Default.RemoveAll();
-                }
+                bool restored = await useCase.TryRestoreSessionAsync();
+                isConnected = restored;
+                Shell.Current.AppContext.Internaute = restored ? useCase.CurrentInternaute : null;
+            }
+            catch (TooManyRequestException)
+            {
+                throw;
+            }
+            catch (Exception)
+            {
+                isConnected = false;
+                Shell.Current.AppContext.Internaute = null;
+                await useCase.LogoutAsync();
             }
         }
     }

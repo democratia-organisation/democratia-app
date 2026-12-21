@@ -1,122 +1,122 @@
 ﻿using com.koyok.democratia.Domain.Exception;
+using com.koyok.democratia.Domain.UseCase;
 using com.koyok.democratia.Extension;
-using Microsoft.Maui.Storage;
 using System.Net;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using System.Text;
-using System.Text.Json;
 
 namespace com.koyok.democratia.Lib
 {
-
-    public class AuthentificationHandler(IHttpClientFactory factory) : DelegatingHandler
+    public class AuthentificationHandler(AuthenticateUseCase authSession) : DelegatingHandler
     {
-        private readonly IHttpClientFactory _factory = factory;
+        private readonly AuthenticateUseCase _authSession = authSession;
 
-        private async Task<HttpResponseMessage> RefreshKeys(CancellationToken ct)
-        {
-            string email = await SecureStorage.Default.GetAsync(SecureStorageKeys.email.ToString()) ?? string.Empty;
-            var brutClient = _factory.CreateClient("ClientBrut");
-#if DEBUG
-            brutClient.Timeout = TimeSpan.FromSeconds(60 * 5);
-#elif !DEBUG
-            brutClient.Timeout = TimeSpan.FromSeconds(10);
-#endif
-            var resp = await brutClient.PostAsync("users/refresh", new StringContent(JsonSerializer.Serialize(new List<string>([email])), Encoding.UTF8, new MediaTypeHeaderValue("application/json")), ct);
-            return resp;
-        }
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             HttpResponseMessage response = await base.SendAsync(request, cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
-                HttpRequestMessage clone = await request.CloneRequest();
-                if (response.StatusCode == HttpStatusCode.TooManyRequests)
-                    throw new TooManyRequestException((int)response.Headers.RetryAfter!.Delta!.Value.TotalSeconds);
-                else if (response.StatusCode == HttpStatusCode.Unauthorized || response.StatusCode == HttpStatusCode.PreconditionFailed)
-                {
-                    string reponse = await response.Content.ReadAsStringAsync(cancellationToken);
-                    string message = JsonSerializer.Deserialize<Dictionary<string, object>>(reponse)!["message"].ToString()!;
-                    AuthenticationHeaderValue? authorisation = response.RequestMessage!.Headers.Authorization;
-                    string refreshKey = (await SecureStorage.Default.GetAsync(SecureStorageKeys.REFRESH.ToString()))!;
-                    if (authorisation != null && message == "Token expiré" && authorisation.Parameter == refreshKey)
-                    {
-                        await SecureStorage.Default.SetAsync(SecureStorageKeys.is_refresh_key_fresh.ToString(), $"{false}");
-                        return await base.SendAsync(clone, cancellationToken);
-                    }
 
-                    else if (message == "Entête incorrect" || message == "Utilisateur incorérent" || message == "La clé n'est pas la bonne")
-                    {
-                        HttpResponseMessage responseToken = await RefreshKeys(cancellationToken);
-                        if (!responseToken.IsSuccessStatusCode)
-                        {
-#if DEBUG
-                            string contente = await response.Content.ReadAsStringAsync(cancellationToken);
-#endif
-                            throw new ConnexionErrorException();
-                        }
-
-                        else
-                        {
-                            var réponse = await responseToken.Content.ReadFromJsonAsync<Dictionary<string, object>>(cancellationToken);
-                            string key = JsonSerializer.Deserialize<Dictionary<string, string>>(réponse!["data"].ToString()!)![SecureStorageKeys.API_KEY.ToString()];
-                            string refresh = JsonSerializer.Deserialize<Dictionary<string, string>>(réponse!["data"].ToString()!)![SecureStorageKeys.REFRESH.ToString()];
-                            Task taskApi = SecureStorage.Default.SetAsync(SecureStorageKeys.API_KEY.ToString(), key);
-                            Task taskRefresh = SecureStorage.Default.SetAsync(SecureStorageKeys.REFRESH.ToString(), refresh);
-                            Task taskIsFresh = SecureStorage.Default.SetAsync(SecureStorageKeys.is_refresh_key_fresh.ToString(), $"{true}");
-                            await Task.WhenAll(taskApi, taskRefresh, taskIsFresh);
-
-                            return await base.SendAsync(clone, cancellationToken);
-                        }
-                    }
-                    else
-                    {
-                        throw new ConnexionErrorException();
-                    }
-                }
-                else throw new ConnexionErrorException();
-            }
-            else
+            if (response.IsSuccessStatusCode)
                 return response;
+
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+            {
+                int retrySeconds = (int)(response.Headers.RetryAfter?.Delta?.TotalSeconds ?? 60);
+                response.Dispose();
+                throw new TooManyRequestException(retrySeconds);
+            }
+
+            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.PreconditionFailed)
+            {
+                // Tente un rafraîchissement (protégé par SemaphoreSlim dans IAuthSessionService)
+                bool refreshed = await _authSession.TryRestoreSessionAsync(cancellationToken);
+                if (!refreshed || string.IsNullOrEmpty(_authSession.AccessToken))
+                {
+                    response.Dispose();
+                    throw new ConnexionErrorException();
+                }
+
+                // Clone la requête initiale et met à jour le Bearer avec le nouvel Access Token
+                HttpRequestMessage clone = await request.CloneRequest();
+                clone.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _authSession.AccessToken);
+
+                if (OperatingSystem.IsBrowser())
+                {
+                    clone.Options.Set(
+                        new HttpRequestOptionsKey<IDictionary<string, object>>("WebAssemblyFetchOptions"),
+                        new Dictionary<string, object> { ["credentials"] = "include" });
+                }
+
+                response.Dispose();
+                HttpResponseMessage retryResponse = await base.SendAsync(clone, cancellationToken);
+
+                if (!retryResponse.IsSuccessStatusCode)
+                {
+                    retryResponse.Dispose();
+                    throw new ConnexionErrorException();
+                }
+
+                return retryResponse;
+            }
+
+            response.Dispose();
+            throw new ConnexionErrorException();
         }
     }
-    public class DebutRequete : DelegatingHandler
+
+    public class DebutRequete(AuthenticateUseCase authSession) : DelegatingHandler
     {
-        protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        private readonly AuthenticateUseCase _authSession = authSession;
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            request.Headers.Clear();
+            request.Headers.Accept.Clear();
             request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            bool isParsed = bool.TryParse(await SecureStorage.Default.GetAsync(SecureStorageKeys.is_refresh_key_fresh.ToString()), out bool isFresh);
-            if (!isParsed)
-                return await base.SendAsync(request, cancellationToken);
 
-            if (isFresh && await SecureStorage.Default.GetAsync(SecureStorageKeys.REFRESH.ToString()) is string refresh)
-                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", refresh);
+            // Indispensable sur WebAssembly pour les cookies HttpOnly (CORS + credentials)
+            if (OperatingSystem.IsBrowser())
+            {
+                request.Options.Set(
+                    new HttpRequestOptionsKey<IDictionary<string, object>>("WebAssemblyFetchOptions"),
+                    new Dictionary<string, object> { ["credentials"] = "include" });
+            }
+            else
+            {
+                request.Headers.Remove("X-Client-Platform");
+                request.Headers.Add("X-Client-Platform", "native");
+            }
 
-            else if (await SecureStorage.Default.GetAsync(SecureStorageKeys.API_KEY.ToString()) is string apiKey)
-                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+            if (!string.IsNullOrEmpty(_authSession.AccessToken))
+            {
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _authSession.AccessToken);
+            }
 
-            return await base.SendAsync(request, cancellationToken);
+            return base.SendAsync(request, cancellationToken);
         }
     }
 
     public class FinRequete : DelegatingHandler
     {
-        protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             HttpResponseMessage response = await base.SendAsync(request, cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
+
+            if (response.IsSuccessStatusCode)
+                return response;
+
 #if DEBUG
-                string content = await response.Content.ReadAsStringAsync(cancellationToken);
+            string content = await response.Content.ReadAsStringAsync(cancellationToken);
+            System.Diagnostics.Debug.WriteLine($"[HTTP {(int)response.StatusCode}] {content}");
 #endif
-                if (response.StatusCode == HttpStatusCode.Unauthorized || response.StatusCode == HttpStatusCode.TooManyRequests || response.StatusCode == HttpStatusCode.PreconditionFailed)
-                    return response;
-                else
-                    throw new ConnexionErrorException();
+
+            // Laisse remonter 401, 412 et 429 pour qu'AuthentificationHandler les traite
+            if (response.StatusCode is HttpStatusCode.Unauthorized
+                or HttpStatusCode.TooManyRequests
+                or HttpStatusCode.PreconditionFailed)
+            {
+                return response;
             }
-            else return response;
+
+            response.Dispose();
+            throw new ConnexionErrorException();
         }
     }
 }

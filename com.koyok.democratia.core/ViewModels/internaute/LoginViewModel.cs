@@ -31,9 +31,7 @@ namespace com.koyok.democratia.UI.internaute
                 {
                     if (string.IsNullOrWhiteSpace(adresseMail)) throw new EmptyEmailFieldException();
                     else if (string.IsNullOrWhiteSpace(motDePasse)) throw new EmptyPassWordFieldException();
-                    Task modeleTask = Task.Run(async () => modele = await useCase.Authenticate(adresseMail!, motDePasse!));
-                    Task secureStorageTask = SecureStorage.Default.SetAsync(SecureStorageKeys.isConnected.ToString(), $"{true}");
-                    await Task.WhenAll(modeleTask, secureStorageTask);
+                    modele = await useCase.Authenticate(adresseMail!, motDePasse!);
                     Shell.Current.AppContext.Internaute = modele;
                     var parameters = new ShellNavigationQueryParameters { { "modele", modele! } };
                     await Shell.Current!.GoToAsync(commande, parameters);
