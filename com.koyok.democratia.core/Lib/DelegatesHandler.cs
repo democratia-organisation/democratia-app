@@ -77,6 +77,7 @@ namespace com.koyok.democratia.Lib
                 request.Options.Set(
                     new HttpRequestOptionsKey<IDictionary<string, object>>("WebAssemblyFetchOptions"),
                     new Dictionary<string, object> { ["credentials"] = "include" });
+                request.Headers.Add("X-Client-Platform", "web");
             }
             else
             {

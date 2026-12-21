@@ -1,5 +1,4 @@
-﻿
-using com.koyok.democratia.Data.DataSource.Remote;
+﻿using com.koyok.democratia.Data.DataSource.Remote;
 using com.koyok.democratia.Data.Mapper.RemoteToDomain;
 using com.koyok.democratia.Domain.Exception;
 using com.koyok.democratia.Domain.Models;
@@ -24,12 +23,11 @@ namespace com.koyok.democratia.Domain.UseCase
             string motDePasse,
             CancellationToken ct = default)
         {
-            using var request = CreateRequest(HttpMethod.Post, "users/login");
+            using var request = CreateRequest(HttpMethod.Post, "auth/login");
             request.Content = JsonContent.Create(new LoginRequest(adresseMail, motDePasse), AuthJsonContext.Default.LoginRequest);
 
             var client = CreateBrutClient();
             using var response = await client.SendAsync(request, ct);
-            //using var response = await client.PostAsJsonAsync("users/login", new LoginRequest(adresseMail, motDePasse), AuthJsonContext.Default.LoginRequest, ct);
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
             {
@@ -55,7 +53,7 @@ namespace com.koyok.democratia.Domain.UseCase
             await _refreshLock.WaitAsync(ct);
             try
             {
-                using var request = CreateRequest(HttpMethod.Post, "users/refresh");
+                using var request = CreateRequest(HttpMethod.Post, "auth/refresh");
                 string storedRefresh = "";
 
                 if (!OperatingSystem.IsBrowser())
@@ -73,7 +71,6 @@ namespace com.koyok.democratia.Domain.UseCase
 
                 var client = CreateBrutClient();
                 using var response = await client.SendAsync(request, ct);
-                //using var response = await client.PostAsJsonAsync("users/login", new RefreshRequest(storedRefresh), AuthJsonContext.Default.RefreshRequest, ct);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -107,7 +104,7 @@ namespace com.koyok.democratia.Domain.UseCase
         {
             try
             {
-                using var request = CreateRequest(HttpMethod.Post, "users/logout");
+                using var request = CreateRequest(HttpMethod.Post, "auth/logout");
 
                 if (!OperatingSystem.IsBrowser())
                 {
@@ -168,6 +165,7 @@ namespace com.koyok.democratia.Domain.UseCase
                 request.Options.Set(
                     new HttpRequestOptionsKey<IDictionary<string, object>>("WebAssemblyFetchOptions"),
                     new Dictionary<string, object> { ["credentials"] = "include" });
+                request.Headers.Add("X-Client-Platform", "web");
             }
             else
             {
