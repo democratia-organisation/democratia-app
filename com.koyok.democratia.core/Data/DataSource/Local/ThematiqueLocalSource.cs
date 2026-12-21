@@ -5,7 +5,7 @@ using SQLiteNetExtensions.Attributes;
 namespace com.koyok.democratia.Data.DataSource.Local
 {
     [Table("Thematique")]
-    public partial class  ThematiqueLocalSource : ILocalSource
+    public partial class ThematiqueLocalSource : ILocalSource
     {
         public int? IdThematique { get; set; }
         public string? NomThematique { get; set; }

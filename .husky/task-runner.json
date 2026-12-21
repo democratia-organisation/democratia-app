@@ -5,7 +5,14 @@
       "name": "dotnet-format",
       "group": "pre-commit",
       "command": "dotnet",
-      "args": [ "format", "--verify-no-changes", "--include", "${staged}" ],
+      "args": [ "format", "--no-restore", "--include", "${staged}" ],
+      "include": [ "**/*.cs" ]
+    },
+    {
+      "name": "git-add-cs",
+      "group": "pre-commit",
+      "command": "git",
+      "args": [ "add", "${staged}" ],
       "include": [ "**/*.cs" ]
     },
     {
@@ -28,17 +35,17 @@
       "command": "dotnet",
       "args": [ "husky", "exec", ".husky/csx/commit-lint.csx", "--args", "${args}" ]
     },
-{
-  "name": "ci-dotnet-format",
-  "group": "ci",
-  "command": "dotnet",
-  "args": [ "format", "--verify-no-changes" ]
-},
-{
-  "name": "ci-xaml-styler",
-  "group": "ci",
-  "command": "dotnet",
-  "args": [ "xstyler", "-d", ".", "-r", "-p" ]
-}
+    {
+      "name": "ci-dotnet-format",
+      "group": "ci",
+      "command": "dotnet",
+      "args": [ "format", "--verify-no-changes" ]
+    },
+    {
+      "name": "ci-xaml-styler",
+      "group": "ci",
+      "command": "dotnet",
+      "args": [ "xstyler", "-d", ".", "-r", "-p" ]
+    }
   ]
 }

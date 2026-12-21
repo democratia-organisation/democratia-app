@@ -8,15 +8,15 @@ public partial class RefreshView : ContentView
         BindableProperty.Create(nameof(ChargerElementsCommand), typeof(ICommand), typeof(RefreshView), default(ICommand), BindingMode.OneWay);
 
     public ICommand ChargerElementsCommand
-	{
-		get => (ICommand)GetValue(ChargerElementsCommandProperty);
+    {
+        get => (ICommand)GetValue(ChargerElementsCommandProperty);
         set => SetValue(ChargerElementsCommandProperty, value);
     }
 
     public static readonly BindableProperty ElementsProperty =
         BindableProperty.Create(nameof(Elements), typeof(IEnumerable<object>), typeof(RefreshView));
     public IEnumerable<object> Elements
-	{
+    {
         get => (IEnumerable<object>)GetValue(ElementsProperty);
         set => SetValue(ElementsProperty, value);
     }
@@ -29,7 +29,7 @@ public partial class RefreshView : ContentView
         set => SetValue(IsRefreshingProperty, value);
     }
 
-    public static readonly BindableProperty UpdateElementsCommandProperty = 
+    public static readonly BindableProperty UpdateElementsCommandProperty =
         BindableProperty.Create(nameof(UpdateElementsCommand), typeof(ICommand), typeof(RefreshView), default(ICommand), BindingMode.OneWay);
 
     public ICommand UpdateElementsCommand
@@ -57,7 +57,7 @@ public partial class RefreshView : ContentView
     }
 
     public RefreshView()
-	{
-		InitializeComponent();
-	}
+    {
+        InitializeComponent();
+    }
 }

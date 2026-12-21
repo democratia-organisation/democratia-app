@@ -5,10 +5,10 @@ namespace com.koyok.democratia.UI.groupe;
 public partial class PropositionPage : ContentPage
 {
     public PropositionPage(PropositionViewModel viewModel)
-	{
-		BindingContext = viewModel;
-		InitializeComponent();
-	}
+    {
+        BindingContext = viewModel;
+        InitializeComponent();
+    }
 
     protected override void OnAppearing()
     {
@@ -38,13 +38,15 @@ public partial class PropositionPage : ContentPage
     {
         valideButton.IsEnabled = false;
         commentaireEntry.IsEnabled = false;
-        try {
+        try
+        {
             if (BindingContext is PropositionViewModel viewModel)
             {
                 await viewModel.AjouterCommentaireCommand.ExecuteAsync(null);
             }
         }
-        catch {
+        catch
+        {
             await DisplayAlertAsync("Erreur", AppResources.erreurInattendu, AppResources.erreurInattendu);
         }
         TurnComponent(false);

@@ -21,7 +21,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
         public CreationViewModel() : this(null) { }
 
         [RelayCommand]
-        public async Task NavigateTapped(string commande) 
+        public async Task NavigateTapped(string commande)
             => await Shell.Current?.GoToAsync(commande, new ShellNavigationQueryParameters { { "modele", internaute! } })!;
 
         [RelayCommand]

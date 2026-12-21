@@ -7,9 +7,9 @@ using com.koyok.democratia.Domain.Repository;
 namespace com.koyok.democratia.Data.Repository.RepositoryImpl
 {
     internal class ThematiqueRepository(ThematiqueRemoteRepository remote, ThematiqueLocalRepository local)
-        : BaseRepository<ThematiqueLocalSource>(remote,local), IThematiqueRepository
+        : BaseRepository<ThematiqueLocalSource>(remote, local), IThematiqueRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             return await remote.CreateModelAsync(parameters);
         }
@@ -24,7 +24,7 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
             return await remote.GetModelAsync(parameters);
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

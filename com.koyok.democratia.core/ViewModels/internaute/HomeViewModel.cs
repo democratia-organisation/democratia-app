@@ -12,7 +12,7 @@ using com.koyok.democratia.Domain.UseCase;
 namespace com.koyok.democratia.UI.internaute
 {
     public partial class HomeViewModel(IGroupeRepository repository,
-        IManipulateImage useCase) :  ObservableObject, IQueryAttributable, INotifyPropertyChanged
+        IManipulateImage useCase) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
     {
         public Internaute? internaute;
         private readonly IGroupeRepository repository = repository;
@@ -26,8 +26,8 @@ namespace com.koyok.democratia.UI.internaute
         public partial bool isRefreshing { get; set; } = false;
 
         public async void ApplyQueryAttributes(IDictionary<string, object> query)
-            => internaute = query.TryGetValue("modele", out var data) ? (Internaute)data : Shell.Current.AppContext.Internaute ;
-        
+            => internaute = query.TryGetValue("modele", out var data) ? (Internaute)data : Shell.Current.AppContext.Internaute;
+
 
         [RelayCommand]
         private async Task InitialisationListe()
@@ -47,7 +47,7 @@ namespace com.koyok.democratia.UI.internaute
             List<Groupe> listeInformation = [];
             try
             { listeInformation = [.. (await repository.GetModelAsync(internaute!)).Cast<Groupe>()]!; }
-            catch (Exception)
+            catch (Exception ex)
             { throw new ConnexionErrorException(); }
             groupes.Clear();
             int byteReaden = 0;
@@ -77,8 +77,8 @@ namespace com.koyok.democratia.UI.internaute
 
 
         [RelayCommand]
-        private async Task NavigateTapped(string commande) 
-            => await Shell.Current?.GoToAsync(commande, new ShellNavigationQueryParameters{{ "modele", internaute! }})!;
+        private async Task NavigateTapped(string commande)
+            => await Shell.Current?.GoToAsync(commande, new ShellNavigationQueryParameters { { "modele", internaute! } })!;
 
         [RelayCommand]
         private async Task RefreshListGroupe()

@@ -39,7 +39,7 @@ public partial class EntryComponent : ContentView
         set => SetValue(PassWordProperty, value);
     }
     public EntryComponent()
-	{
-		InitializeComponent();
-	}
+    {
+        InitializeComponent();
+    }
 }

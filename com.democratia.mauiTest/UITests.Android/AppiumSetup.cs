@@ -27,7 +27,7 @@ namespace UITests
             {
                 AutomationName = "UIAutomator2",
                 PlatformName = "Android",
-                App = Path.GetFullPath(Path.Combine(baseDirectory, @"..\..\..\..\..\com.koyok.democratia.view\bin\Debug\net10.0-android/com.koyok.democratia-Signed.apk")),
+                App = Path.GetFullPath(Path.Combine(baseDirectory, @"..\..\..\..\..\com.koyok.democratia.view\bin\Debug\net11.0-android/com.koyok.democratia-Signed.apk")),
 
             };
 #if DEBUG

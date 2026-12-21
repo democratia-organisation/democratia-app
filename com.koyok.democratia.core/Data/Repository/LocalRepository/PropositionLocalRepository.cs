@@ -4,7 +4,7 @@ using com.koyok.democratia.Domain.Models;
 using com.koyok.democratia.Domain.Repository;
 using com.koyok.democratia.Data.DataSource.Local;
 
-namespace com.koyok.democratia.Data.Repository.LocalRepository  
+namespace com.koyok.democratia.Data.Repository.LocalRepository
 {
     public class PropositionLocalRepository(DataBaseCreation<PropositionLocalSource> databaseConnexion, ILocalToDomain domain)
         : LocalBaseRepository<PropositionLocalSource>(databaseConnexion, domain), IPropositionRepository
@@ -29,7 +29,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
             throw new NotImplementedException();
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

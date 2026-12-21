@@ -15,16 +15,16 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             var referenceMessenger = WeakReferenceMessenger.Default;
 
             referenceMessenger.Register<HomeGestionPage, HomeGestionViewModel.EventSuppression, string>
-                (this, HomeGestionViewModel.SuceffulyEnum.Send.ToString() ,(r, m) =>
+                (this, HomeGestionViewModel.SuceffulyEnum.Send.ToString(), (r, m) =>
                     AjoutGrille(AppResources.mauvaiseNouvelle, AppResources.confirmeSupp, viewModel.SupprimerCompteCommand)
                 );
 
-            referenceMessenger.Register<HomeGestionPage,HomeGestionViewModel.EventSuppression, string>
-                (this,HomeGestionViewModel.SuceffulyEnum.Sucess.ToString(),(r, m) =>
+            referenceMessenger.Register<HomeGestionPage, HomeGestionViewModel.EventSuppression, string>
+                (this, HomeGestionViewModel.SuceffulyEnum.Sucess.ToString(), (r, m) =>
                     AjoutGrille(AppResources.bienSupp, AppResources.retourConnexion, viewModel.NavigateTappedCommand, "///MainPage")
                 );
             referenceMessenger.Register<HomeGestionPage, HomeGestionViewModel.EventDeconnexion, string>
-                (this, HomeGestionViewModel.SuceffulyEnum.Send.ToString(),async (r, m) =>
+                (this, HomeGestionViewModel.SuceffulyEnum.Send.ToString(), async (r, m) =>
                 {
                     bool souhaiteQuitter = await DisplayAlertAsync(AppResources.deconnexion, AppResources.confirmDeconnexion, AppResources.oui, AppResources.non);
                     if (souhaiteQuitter)

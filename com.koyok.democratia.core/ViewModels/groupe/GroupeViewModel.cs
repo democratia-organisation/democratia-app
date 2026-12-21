@@ -87,7 +87,7 @@ namespace com.koyok.democratia.UI.groupe
             var thematiquesListe = await thematiquesTask;
             var propositionsListe = await propositionsTask;
             // executer dans le MainThread afin que seulement un thread nettoie puis ajout les éléments dans la liste
-            MainThread.BeginInvokeOnMainThread(() => 
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 thematiques.RemplacerElements(thematiquesListe);
                 propositions.RemplacerElements(propositionsListe);

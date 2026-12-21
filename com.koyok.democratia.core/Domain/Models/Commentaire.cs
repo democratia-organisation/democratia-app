@@ -2,7 +2,7 @@
 {
     public class Commentaire(int id_commentaire, string? contenu_message, DateTime horodatage, int nb_signalement, string nom_auteur, string prenom_auteur, Role role, Guid id_internaute) : IModel
     {
-        
+
         public int idCommentaire = id_commentaire;
 
         public string? contenuMessage { get; set; } = contenu_message;

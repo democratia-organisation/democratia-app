@@ -6,7 +6,7 @@
         public Guid? idGroupe = idGroupe;
         public string? nomGroupe { get; set; } = nomGroupe;
 
-        
+
         public string? couleurGroupe { get; set; } = couleurGroupe;
 
         public string? image { get; set; } = image;
@@ -24,10 +24,10 @@
         public bool? isAdmin = isAdmin;
 
         // TODO : attente de plus ample calcul
-        public float  ratioUtilise = 0.5f;
+        public float ratioUtilise = 0.5f;
 
         public float ratioAttente = 0.7f;
 
-        public Groupe() : this(null,null,null,null,null,null,null,null, null,null) { }
+        public Groupe() : this(null, null, null, null, null, null, null, null, null, null) { }
     }
 }

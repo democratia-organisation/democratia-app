@@ -9,7 +9,7 @@ namespace UITests.UI.internaute.GestionCompte
     [DisplayName("Création de compte"), Collection("UITest"), CollectionPriority(3)]
     public class CreationPageTest : BaseTest
     {
-        
+
         public CreationPageTest()
         {
             AppiumElement? creationPage = FindUIElement("creationCompteLabelButton");
@@ -19,7 +19,7 @@ namespace UITests.UI.internaute.GestionCompte
         [Fact(DisplayName = "Création de compte")]
         public void CreationCompteTest()
         {
-            
+
             ReadOnlyCollection<AppiumElement>? entries = FindUIElements("Entry");
             ReadOnlyCollection<AppiumElement>? labels = FindUIElements("Label");
             Assert.NotNull(entries);
@@ -56,7 +56,7 @@ namespace UITests.UI.internaute.GestionCompte
         [ClassData(typeof(ParameterDataCreation))]
         public void CreationCompteTestError(string nom, string prenom, string adressePostale, string adresseMail, string motDePasse, string errorMessage)
         {
-            
+
             ReadOnlyCollection<AppiumElement>? entries = FindUIElements("Entry");
             ReadOnlyCollection<AppiumElement>? labels = FindUIElements("Label");
             AppiumElement? mInscrireButton = FindUIElement("actionButton");
@@ -107,7 +107,7 @@ namespace UITests.UI.internaute.GestionCompte
         }
     }
 
-    public class ParameterDataCreation: ParameterCreation<string, string, string, string,string,string>
+    public class ParameterDataCreation : ParameterCreation<string, string, string, string, string, string>
     {
         public ParameterDataCreation()
         {

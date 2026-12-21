@@ -12,7 +12,7 @@ namespace com.koyok.democratia.Domain.Repository
         public Task<List<IModel>> GetModelAsync(params object?[] parameters);
 
         public Task<bool> CreateModelAsync(params object?[]? parameters);
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters);
+        public Task<bool> UpdateModelAsync(params object?[]? parameters);
         public Task<bool> DeleteModelAsync(params object?[]? parameters);
         public Task<byte[]?> GetImageAsync(params object?[]? parameters);
         public Task<bool> UploadImage(Guid? id, string filePath);
@@ -20,10 +20,9 @@ namespace com.koyok.democratia.Domain.Repository
 
     public interface IGroupeRepository : IRepository
     {
-        public Task<bool> AjouterInternaute(Guid? idInternaute, Guid? idGroupe, Role role);
+        public Task<bool> AjouterCreateur(Guid? idInternaute, Guid? idGroupe);
         public Task<bool> CreateJointureThemeEtGroupeAsync(Guid? idGroupe, int? idThematique, float? budgetThematique);
         public Task<List<Thematique>> GetJointureThemeEtGroupeAsync(Guid? idGroupe);
-        protected Task<string> GetRoleGroupe(string rowGroupe);
     }
 
     public interface IInternauteRepository : IRepository
@@ -48,7 +47,7 @@ namespace com.koyok.democratia.Domain.Repository
 
     public interface ICommentaireRepository : IRepository
     {
-        
+
     }
 
     public interface INotificationRegistrationRepository

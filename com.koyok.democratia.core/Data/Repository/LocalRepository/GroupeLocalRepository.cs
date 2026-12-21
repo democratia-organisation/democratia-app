@@ -5,10 +5,10 @@ using com.koyok.democratia.Domain.Repository;
 
 namespace com.koyok.democratia.Data.Repository.LocalRepository
 {
-    internal class GroupeLocalRepository(DataBaseCreation<GroupeLocalSource> databaseConnexion, ILocalToDomain domain) 
+    internal class GroupeLocalRepository(DataBaseCreation<GroupeLocalSource> databaseConnexion, ILocalToDomain domain)
         : LocalBaseRepository<GroupeLocalSource>(databaseConnexion, domain), IGroupeRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }
@@ -33,7 +33,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
             throw new NotImplementedException();
         }
 
-        
+
 
         public Task<bool> DeleteModelAsync(params object?[]? parameters)
         {
@@ -45,17 +45,12 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
             throw new NotImplementedException();
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }
 
-        public  async Task<bool> AjouterInternaute(Guid? id_internaute, Guid? id_groupe, Role role)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<string> GetRoleGroupe(string rowGroupe)
+        public async Task<bool> AjouterCreateur(Guid? id_internaute, Guid? id_groupe)
         {
             throw new NotImplementedException();
         }

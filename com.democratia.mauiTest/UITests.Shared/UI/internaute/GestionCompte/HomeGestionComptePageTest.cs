@@ -6,7 +6,7 @@ namespace UITests.UI.internaute.GestionCompte
     [CollectionPriority(4)]
     public class HomeGestionComptePageTest : BaseTest
     {
-        public HomeGestionComptePageTest() 
+        public HomeGestionComptePageTest()
         {
             SeConnecter("sophie.lemoine@example.com", "root");
             FindUIElement("profileIconImageButton")?.Click();
@@ -20,7 +20,7 @@ namespace UITests.UI.internaute.GestionCompte
         }
 
         [Theory]
-        [InlineData("supprimerButton","supprimerLabel")]
+        [InlineData("supprimerButton", "supprimerLabel")]
         [InlineData("preferenceButton", "selectionLangueLabel")]
         [InlineData("modifierButton", "Label")]
         public void OuvrirPage(string nomButton, string elementATrouver)

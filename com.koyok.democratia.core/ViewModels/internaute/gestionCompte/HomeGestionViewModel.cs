@@ -7,17 +7,17 @@ using com.koyok.democratia.Domain.Models;
 using com.koyok.democratia.Lib;
 using com.koyok.democratia.Domain.Repository;
 using com.koyok.democratia.Extension;
+using com.koyok.democratia.Domain.UseCase;
 
 namespace com.koyok.democratia.UI.internaute.gestionCompte
 {
 
-    public partial class HomeGestionViewModel(ILocalizationService localizationService, 
-        IInternauteRepository internauteRepository, INotificationRegistrationRepository? notificationRegistrationService) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
+    public partial class HomeGestionViewModel(IInternauteRepository internauteRepository, INotificationRegistrationRepository? notificationRegistrationService, AuthenticateUseCase useCase) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
     {
         [ObservableProperty] public partial string? retourMessage { get; set; }
         private readonly IInternauteRepository? internauteRepository = internauteRepository;
         private Internaute? internaute;
-        private readonly ILocalizationService localizationService = localizationService;
+        private readonly AuthenticateUseCase authenticateUseCase = useCase;
         private readonly INotificationRegistrationRepository? notificationRegistrationService = notificationRegistrationService;
         private bool _isNavigating = false;
         private readonly WeakReferenceMessenger weakReferenceMessenger = WeakReferenceMessenger.Default;
@@ -31,13 +31,14 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             weakReferenceMessenger.Send<EventDeconnexion, string>(SuceffulyEnum.Send.ToString());
         }
 
-        
+
         [RelayCommand]
         private async Task SupprimerCompte()
         {
             try
             {
                 await internauteRepository?.DeleteModelAsync(internaute)!;
+                await authenticateUseCase.LogoutAsync();
                 weakReferenceMessenger.Send<EventSuppression, string>(SuceffulyEnum.Sucess.ToString());
             }
             catch (Exception ex)
@@ -52,6 +53,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
         {
             try
             {
+
                 await notificationRegistrationService?.DeregisterDeviceAsync()!;
             }
             catch (Exception ex)
@@ -62,7 +64,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
          => internaute = (Internaute)query["modele"] ?? Shell.Current?.AppContext.Internaute;
-        
+
 
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task NavigateTapped(string commande)

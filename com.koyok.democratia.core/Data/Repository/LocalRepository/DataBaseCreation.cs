@@ -8,11 +8,11 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
 
         public SQLiteAsyncConnection? database;
         public DataBaseCreation(DataBaseConnexion connexion)
-        {            
+        {
             connexion.Init();
             database = connexion.database;
             Init();
-        }   
+        }
 
         private void Init()
         {
@@ -23,13 +23,13 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
     public class DataBaseConnexion
     {
         public SQLiteAsyncConnection? database;
-        public void Init() 
+        public void Init()
         {
             if (database is not null)
                 return;
-            database = new (Constants.DatabasePath, Constants.Flags);
+            database = new(Constants.DatabasePath, Constants.Flags);
         }
-        
+
     }
 
     public static class Constants

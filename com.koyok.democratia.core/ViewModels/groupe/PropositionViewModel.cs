@@ -11,7 +11,7 @@ namespace com.koyok.democratia.UI.groupe
 {
     public partial class PropositionViewModel(ICommentaireRepository commentaireRepository) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
     {
-        
+
         [ObservableProperty] public partial Proposition? proposition { get; set; }
 
         private ICommentaireRepository commentaireRepository = commentaireRepository;
@@ -52,7 +52,7 @@ namespace com.koyok.democratia.UI.groupe
                 List<Commentaire> commentaires = [.. (await commentaireRepository.GetModelAsync(groupe, proposition, Shell.Current.AppContext.Internaute)).Cast<Commentaire>()];
                 this.commentaires.RemplacerElements(commentaires);
             }
-            catch { throw; } 
+            catch { throw; }
         }
 
         [RelayCommand]
@@ -64,7 +64,7 @@ namespace com.koyok.democratia.UI.groupe
             nouveauCommentaire.himself = true;
             commentaires.Add(nouveauCommentaire);
             this.commentaires.RemplacerElements(commentaires);
-            bool isSuccess = await commentaireRepository.CreateModelAsync(nouveauCommentaire,groupe!.idGroupe, proposition!.idProposition);
+            bool isSuccess = await commentaireRepository.CreateModelAsync(nouveauCommentaire, groupe!.idGroupe, proposition!.idProposition);
             if (!isSuccess)
             {
                 commentaires.Remove(nouveauCommentaire);

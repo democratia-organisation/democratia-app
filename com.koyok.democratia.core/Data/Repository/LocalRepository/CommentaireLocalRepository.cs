@@ -23,7 +23,7 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
             throw new NotImplementedException();
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

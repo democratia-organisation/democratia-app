@@ -50,7 +50,7 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
             return [.. RecuprerInformationConnexion<Commentaire>(content)];
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

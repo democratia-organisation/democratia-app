@@ -11,7 +11,7 @@ using System.ComponentModel;
 
 namespace com.koyok.democratia.UI.internaute
 {
-    public partial class LoginViewModel(AuthenticateUseCase useCase)
+    public partial class LoginViewModel(AuthenticateUseCase useCase, IRefreshTokenVault refreshToken)
         : ObservableObject, INotifyPropertyChanged
     {
         [ObservableProperty] public partial string? adresseMail { get; set; }
@@ -31,9 +31,7 @@ namespace com.koyok.democratia.UI.internaute
                 {
                     if (string.IsNullOrWhiteSpace(adresseMail)) throw new EmptyEmailFieldException();
                     else if (string.IsNullOrWhiteSpace(motDePasse)) throw new EmptyPassWordFieldException();
-                    Task modeleTask = Task.Run(async () => modele = await useCase.Authenticate(adresseMail!, motDePasse!));
-                    Task secureStorageTask = SecureStorage.Default.SetAsync(SecureStorageKeys.isConnected.ToString(), $"{true}");
-                    await Task.WhenAll(modeleTask, secureStorageTask);
+                    modele = await useCase.Authenticate(adresseMail!, motDePasse!);
                     Shell.Current.AppContext.Internaute = modele;
                     var parameters = new ShellNavigationQueryParameters { { "modele", modele! } };
                     await Shell.Current!.GoToAsync(commande, parameters);
@@ -45,7 +43,7 @@ namespace com.koyok.democratia.UI.internaute
                 catch (Exception ex)
                 {
                     errorMessage = Shell.Current.AppContext.Mapper!.MappingException(ex);
-                    SecureStorage.Default.RemoveAll();
+                    refreshToken.Clear();
                 }
             }
 

@@ -8,7 +8,7 @@ using com.koyok.democratia.Data.DataSource.Local;
 namespace com.koyok.democratia.Data.Repository.RepositoryImpl
 {
     public class PropositionRepository(PropositionRemoteRepository remote, PropositionLocalRepository local)
-        : BaseRepository<PropositionLocalSource>(remote,local), IPropositionRepository
+        : BaseRepository<PropositionLocalSource>(remote, local), IPropositionRepository
     {
         public Task<bool> CreateModelAsync(params object?[]? parameters)
         {
@@ -30,7 +30,7 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
             return remote.TrierProposition(critere);
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

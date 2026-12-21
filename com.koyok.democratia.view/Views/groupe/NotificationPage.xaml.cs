@@ -6,11 +6,11 @@ namespace com.koyok.democratia.UI.groupe;
 
 public partial class NotificationPage : ContentPage
 {
-	private readonly CheckBox[] checkBoxes;
+    private readonly CheckBox[] checkBoxes;
     public NotificationPage(NotificationViewModel viewModel)
-	{
-		InitializeComponent();
-		BindingContext = viewModel;
+    {
+        InitializeComponent();
+        BindingContext = viewModel;
         checkBoxes = [.. NotificationStackLayout.Children.Where(c => c is ValidationComponent).Cast<ValidationComponent>().Select(vc => vc.CheckBox)];
     }
 
@@ -20,7 +20,7 @@ public partial class NotificationPage : ContentPage
         foreach (CheckBox checkBox in checkBoxes)
         {
 #if !WINDOWS
-            if(checkBoxes.Last() == checkBox && checkBox.IsChecked)
+            if (checkBoxes.Last() == checkBox && checkBox.IsChecked)
             {
                 PermissionStatus status = await CheckAndRequestLocationPermission<Permissions.PostNotifications>();
                 if (status != PermissionStatus.Granted)

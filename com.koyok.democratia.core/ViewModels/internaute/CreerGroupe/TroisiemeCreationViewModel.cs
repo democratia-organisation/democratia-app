@@ -41,7 +41,7 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
             try
             {
                 groupe!.idGroupe = Guid.CreateVersion7();
-                await repository!.CreateModelAsync(groupe!, internaute!);
+                await repository!.CreateModelAsync(groupe!);
                 bool susefullOperation = false;
                 foreach (Thematique item in thematiques!)
                 {
@@ -50,6 +50,8 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
                 }
                 if (string.IsNullOrWhiteSpace(imagePath)) throw new NoImageGiven();
                 susefullOperation = await manipulateImageUseCase.UploadImage(groupe!.idGroupe, imagePath);
+                if (!susefullOperation) throw new Exception();
+                susefullOperation = await repository.AjouterCreateur(internaute!.idInternaute, groupe.idGroupe);
                 if (!susefullOperation) throw new Exception();
                 await Shell.Current.GoToAsync(commande, new ShellNavigationQueryParameters { { "modele", internaute } });
             }

@@ -6,16 +6,16 @@ namespace com.koyok.democratia.UI.Component.groupe;
 public partial class CommentaireComponent : ContentView
 {
     public static BindableProperty CouleurProperty = BindableProperty.Create(
-        nameof(Couleur),typeof(string), typeof(CommentaireComponent),defaultValue:"#000000");
+        nameof(Couleur), typeof(string), typeof(CommentaireComponent), defaultValue: "#000000");
     public string Couleur
     {
-        get => ( string )GetValue( CouleurProperty );
-        set => SetValue( CouleurProperty, value );
+        get => (string)GetValue(CouleurProperty);
+        set => SetValue(CouleurProperty, value);
     }
-	public CommentaireComponent()
-	{
-		InitializeComponent();
-	}
+    public CommentaireComponent()
+    {
+        InitializeComponent();
+    }
 
     protected override void OnBindingContextChanged()
     {

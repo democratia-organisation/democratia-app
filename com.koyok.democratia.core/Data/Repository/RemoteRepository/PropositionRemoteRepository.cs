@@ -25,7 +25,8 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
             try
             {
                 response = await client!.GetAsync(requete);
-            } catch (HttpRequestException)
+            }
+            catch (HttpRequestException)
             {
                 throw new ConnexionErrorException();
             }
@@ -38,7 +39,7 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
             throw new NotImplementedException();
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }

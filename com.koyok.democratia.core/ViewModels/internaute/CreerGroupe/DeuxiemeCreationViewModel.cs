@@ -15,12 +15,12 @@ namespace com.koyok.democratia.UI.internaute.CreerGroupe
         [ObservableProperty] public partial Color? couleur { get; set; } = Colors.Transparent;
         private Internaute? internaute;
         private List<Thematique>? thematiques { get; set; }
-        
+
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
         {
             groupe = (Groupe)query["groupe"] ?? Shell.Current!.AppContext.Groupe;
-            thematiques = [..(query["thematique"] as ObservableCollection<Thematique>)!];
+            thematiques = [.. (query["thematique"] as ObservableCollection<Thematique>)!];
             internaute = (Internaute)query["internaute"] ?? Shell.Current!.AppContext.Internaute;
         }
 

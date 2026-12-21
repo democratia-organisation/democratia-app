@@ -6,10 +6,10 @@ using com.koyok.democratia.Domain.Repository;
 
 namespace com.koyok.democratia.Data.Repository.RepositoryImpl
 {
-    internal class GroupeRepository(GroupeRemoteRepository remote, GroupeLocalRepository local) 
+    internal class GroupeRepository(GroupeRemoteRepository remote, GroupeLocalRepository local)
         : BaseRepository<GroupeLocalSource>(remote, local), IGroupeRepository
     {
-        public  async Task<bool> CreateModelAsync(params object?[]? parameters)
+        public async Task<bool> CreateModelAsync(params object?[]? parameters)
         {
             return await remote.CreateModelAsync(parameters);
         }
@@ -44,19 +44,14 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
             return await remote.GetModelAsync(parameters);
         }
 
-        public  Task<bool> UpdateModelAsync(params object?[]? parameters)
+        public Task<bool> UpdateModelAsync(params object?[]? parameters)
         {
             throw new NotImplementedException();
         }
 
-        public  async Task<bool> AjouterInternaute(Guid? id_internaute, Guid? id_groupe, Role role)
+        public async Task<bool> AjouterCreateur(Guid? id_internaute, Guid? id_groupe)
         {
-            return await remote.AjouterInternaute(id_internaute, id_groupe, role);
-        }
-
-        public async Task<string> GetRoleGroupe(string rowGroupe)
-        {
-            return await remote.GetRoleGroupe(rowGroupe);
+            return await remote.AjouterCreateur(id_internaute, id_groupe);
         }
     }
 }

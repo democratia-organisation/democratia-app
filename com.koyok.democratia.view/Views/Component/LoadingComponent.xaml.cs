@@ -22,7 +22,7 @@ namespace com.koyok.democratia.UI.Component
                 uint vitesse = 1500;
                 await Task.WhenAll(
                     arcPath.RelRotateToAsync(360, vitesse, Easing.CubicIn),
-                    arcBisPath.RelRotateToAsync(360, vitesse/2, Easing.CubicInOut)
+                    arcBisPath.RelRotateToAsync(360, vitesse / 2, Easing.CubicInOut)
                 );
             }
         }

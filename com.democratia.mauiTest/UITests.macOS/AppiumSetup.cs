@@ -16,7 +16,7 @@ namespace UITests
         private const string MacIp = "51.159.121.26";
         private const string MacUser = "m1";
         // Le chemin vers votre app macOS (.app Catalyst ou native)
-        private const string MacAppPath = "./bin/Release/net10.0-maccatalyst/maccatalyst-arm64/com.koyok.democratia.view.app";
+        private const string MacAppPath = "./bin/Release/net11.0-maccatalyst/maccatalyst-arm64/com.koyok.democratia.view.app";
         private const string MacProjectDir = "./com.koyok.democratia.mauiTest/UITests.macOS/";
         public AppiumOptions? options;
 
@@ -27,13 +27,13 @@ namespace UITests
                 RunTestsRemotelyOnMac();
                 return;
             }
-            else 
+            else
             {
                 AppiumServerHelper.StartAppiumLocalServer();
                 InitLocalMacDriver();
-            } 
-            
-            
+            }
+
+
         }
         private void InitLocalMacDriver()
         {
@@ -42,7 +42,7 @@ namespace UITests
             {
                 AutomationName = "mac2",
                 PlatformName = "macOS",
-                App = Path.GetFullPath(Path.Combine(baseDir, @"../../../../../bin/Release/net10.0-maccatalyst/maccatalyst-arm64/com.koyok.democratia.view.app"))
+                App = Path.GetFullPath(Path.Combine(baseDir, @"../../../../../bin/Release/net11.0-maccatalyst/maccatalyst-arm64/com.koyok.democratia.view.app"))
             };
 
             // Ajoutez ceci pour éviter les erreurs de "Path" sur le Mac

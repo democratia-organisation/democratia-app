@@ -6,10 +6,12 @@ namespace com.koyok.democratia.UI.Component
 {
     public partial class Header : ContentView
     {
+        private IRefreshTokenVault refreshTokenVault;
         public Header()
         {
             InitializeComponent();
             SetTheme();
+            refreshTokenVault = App.Current!.Handler.MauiContext!.Services.GetService<IRefreshTokenVault>()!;
         }
 
 
@@ -42,7 +44,7 @@ namespace com.koyok.democratia.UI.Component
             }
             else
             {
-                bool isConnected = bool.Parse((await SecureStorage.Default.GetAsync(SecureStorageKeys.isConnected.ToString()))!);
+                bool isConnected = (await refreshTokenVault.GetAsync())! != null;
                 if (isConnected) await AppShell.Current.GoToAsync($"{nameof(HomePage)}");
             }
         }

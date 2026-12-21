@@ -970,15 +970,6 @@ namespace com.koyok.democratia.view.Resources.Localization {
         }
         
         /// <summary>
-        ///   Recherche une chaîne localisée semblable à Thème de l&apos;appareil.
-        /// </summary>
-        public static string system {
-            get {
-                return ResourceManager.GetString("system", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Recherche une chaîne localisée semblable à Donnez le budget du thème en bas de la page.
         /// </summary>
         public static string tapezBugetTheme {

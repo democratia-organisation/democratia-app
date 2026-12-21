@@ -6,10 +6,10 @@ using Firebase.Messaging;
 namespace PushNotificationsDemo.Platforms.Android;
 
 [Service(Exported = false)]
-[IntentFilter([ "com.google.firebase.MESSAGING_EVENT" ])]
+[IntentFilter(["com.google.firebase.MESSAGING_EVENT"])]
 public class PushNotificationFirebaseMessagingService : FirebaseMessagingService
 {
-    
+
     INotificationRegistrationRepository? _notificationRegistrationService;
     IDeviceInstallationService? _deviceInstallationService;
 

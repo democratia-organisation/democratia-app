@@ -170,7 +170,7 @@ namespace com.koyok.democratia.Extension
                     return new(client, s.GetServices<IRemoteToDomain>().OfType<CommentaireRemoteToDomain>().FirstOrDefault()!);
                 });
                 services.AddHttpClient<NotificationRegistrationRemoteRepository>().AddAllHttpHandler();
-                services.AddTransient<INotificationRegistrationRepository,NotificationRegistrationRemoteRepository>(s =>
+                services.AddTransient<INotificationRegistrationRepository, NotificationRegistrationRemoteRepository>(s =>
                 {
                     var factory = s.GetRequiredService<IHttpClientFactory>();
                     var client = factory.CreateClient(nameof(NotificationRegistrationRemoteRepository));

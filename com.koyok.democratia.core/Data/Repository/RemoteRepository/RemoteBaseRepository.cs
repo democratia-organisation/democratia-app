@@ -4,6 +4,7 @@ using com.koyok.democratia.Extension;
 using com.koyok.democratia.Domain.Models;
 using System.Text.Json;
 using Xunit.Abstractions;
+using com.koyok.democratia.Data.DataSource.Remote;
 
 namespace com.koyok.democratia.Data.Repository.RemoteRepository
 {
@@ -58,7 +59,7 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
                 return resultList;
             }
             catch (TooManyRequestException) { throw; }
-            catch (Exception) { throw new FetchDataException(); }
+            catch (Exception ex) { throw new FetchDataException(); }
 
 
         }
@@ -66,8 +67,8 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
         protected static async Task<bool> ExtraiteStatus(HttpResponseMessage response)
         {
             string content = await response.Content.ReadAsStringAsync();
-            var sucess = JsonSerializer.Deserialize<Dictionary<string, object>>(content);
-            return ((JsonElement)sucess!["sucess"]).ValueKind == JsonValueKind.True;
+            Response reponse = JsonSerializer.Deserialize(content, RemoteSourceJsonContext.Default.Response)!;
+            return reponse.Sucess;
         }
 
         /// <summary>

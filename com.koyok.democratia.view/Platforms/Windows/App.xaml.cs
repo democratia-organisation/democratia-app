@@ -11,7 +11,7 @@ using com.koyok.democratia.Domain.Repository;
 
 namespace com.koyok.democratia.WinUI
 {
-    
+
     /// <summary>
     /// Provides application-specific behavior to supplement the default Application class.
     /// </summary>
@@ -63,7 +63,7 @@ namespace com.koyok.democratia.WinUI
                     TileNotification tileNotification = e.TileNotification;
                     BadgeNotification badgeNotification = e.BadgeNotification;
                 };
-                string? key = await SecureStorage.Default.GetAsync(SecureStorageKeys.API_KEY.ToString());  
+                string? key = await SecureStorage.Default.GetAsync(SecureStorageKeys.API_KEY.ToString());
                 if (key == null) NotificationRegistrationService.SerializeDevice(DeviceInstallationService);
                 else await NotificationRegistrationService.RegisterDeviceAsync();
             }
@@ -76,7 +76,7 @@ namespace com.koyok.democratia.WinUI
 
         public static void SetLocal(string langage)
         {
-            CultureInfo.CurrentCulture = CultureInfo.CreateSpecificCulture(langage) ;
+            CultureInfo.CurrentCulture = CultureInfo.CreateSpecificCulture(langage);
             CultureInfo.CurrentUICulture = CultureInfo.CreateSpecificCulture(langage);
         }
     }

@@ -6,6 +6,7 @@ using com.koyok.democratia.Data.Repository.LocalRepository;
 using com.koyok.democratia.Data.Repository.RepositoryImpl;
 using com.koyok.democratia.Domain.Repository;
 using com.koyok.democratia.Domain.UseCase;
+using com.koyok.democratia.Lib;
 using com.koyok.democratia.UI;
 using com.koyok.democratia.UI.groupe;
 using com.koyok.democratia.UI.internaute;
@@ -61,7 +62,7 @@ namespace com.koyok.democratia.Extension
 
             public IServiceCollection AddUsesCases()
             {
-                services.AddSingleton<AuthenticateUseCase>();
+                services.AddSingleton<AuthenticateUseCase>(s => new(s.GetService<IHttpClientFactory>()!, s.GetService<IRefreshTokenVault>()!, s.GetServices<IRemoteToDomain>().OfType<InternauteRemoteToDomain>().FirstOrDefault()!));
                 services.AddSingleton<CreerGroupeUseCase>();
                 services.AddSingleton<DeterminateRoleUseCase>();
                 services.AddSingleton<InsertionCompteUseCase>();
@@ -113,7 +114,7 @@ namespace com.koyok.democratia.Extension
                 services.AddSingleton<DataBaseCreation<PropositionLocalSource>>();
                 services.AddSingleton<DataBaseCreation<CommentaireLocalSource>>();
                 services.AddSingleton<InternauteLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<InternauteLocalSource>>(), s.GetServices<ILocalToDomain>().OfType<InternauteLocalToDomain>().FirstOrDefault()!));
-                services.AddSingleton<GroupeLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<GroupeLocalSource>>(),s.GetServices<ILocalToDomain>().OfType<GroupeLocalToDomain>().FirstOrDefault()!));
+                services.AddSingleton<GroupeLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<GroupeLocalSource>>(), s.GetServices<ILocalToDomain>().OfType<GroupeLocalToDomain>().FirstOrDefault()!));
                 services.AddSingleton<ThematiqueLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<ThematiqueLocalSource>>(), s.GetServices<ILocalToDomain>().OfType<ThematiqueLocalToDomain>().FirstOrDefault()!));
                 services.AddSingleton<PropositionLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<PropositionLocalSource>>(), s.GetServices<ILocalToDomain>().OfType<PropositionLocalToDomain>().FirstOrDefault()!));
                 services.AddSingleton<CommentaireLocalRepository>(s => new(s.GetRequiredService<DataBaseCreation<CommentaireLocalSource>>(), s.GetServices<ILocalToDomain>().OfType<CommentaireLocalToDomain>().FirstOrDefault()!));

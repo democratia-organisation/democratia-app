@@ -10,7 +10,7 @@ using System.ComponentModel;
 
 namespace com.koyok.democratia.UI.groupe
 {
-    public partial class NotificationViewModel(IInternauteRepository repository, 
+    public partial class NotificationViewModel(IInternauteRepository repository,
         ILocalizationService localizationService) : ObservableObject, INotifyPropertyChanged, IQueryAttributable
     {
         [ObservableProperty]

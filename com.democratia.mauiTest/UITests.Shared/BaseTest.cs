@@ -58,9 +58,9 @@ namespace UITests.UI
     {
         private static readonly int timeout = 8;
         protected AppiumDriver App { get; set; }
-        protected Func<string,By> funcResearrch => AppiumSetup.device == "android" ? id => MobileBy.XPath($"""//*[@resource-id="com.koyok.democratia:id/{id}"]""") : id => MobileBy.AccessibilityId(id);
+        protected Func<string, By> funcResearrch => AppiumSetup.device == "android" ? id => MobileBy.XPath($"""//*[@resource-id="com.koyok.democratia:id/{id}"]""") : id => MobileBy.AccessibilityId(id);
 
-        protected BaseTest() 
+        protected BaseTest()
         {
             var setup = new AppiumSetup();
             App = setup.CreatePage();
@@ -81,10 +81,10 @@ namespace UITests.UI
         // This could also be an extension method to AppiumDriver if you prefer
         protected AppiumElement? FindUIElement(string id)
         {
-            
+
             try
             {
-                
+
                 return App.WaitAndFind(funcResearrch(id), timeout) as AppiumElement;
             }
             catch (Exception)
@@ -95,7 +95,7 @@ namespace UITests.UI
 
         protected ReadOnlyCollection<AppiumElement>? FindUIElements(string id)
         {
-            
+
             try
             {
                 var elements = App.WaitAndFinds(funcResearrch(id), timeout);
@@ -108,7 +108,7 @@ namespace UITests.UI
             {
                 return null;
             }
-            
+
         }
 
         protected bool SeConnecter(string identifiant, string motDePasse)

@@ -9,8 +9,8 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         protected readonly RemoteBaseRepository remoteBaseRepository;
         protected readonly LocalBaseRepository<T> localBaseRepository;
 
-        public bool succes {  get; private set; }
-        
+        public bool succes { get; private set; }
+
         protected BaseRepository(RemoteBaseRepository remoteBaseRepository, LocalBaseRepository<T> localBaseRepository)
         {
             this.remoteBaseRepository = remoteBaseRepository;
@@ -22,8 +22,8 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         /// Utilisée pour les tests unitaires afin de simuler une erreur de connexion internet.
         /// </summary>
         /// <param name="port">le numéro de port</param>
-        public void SetPort(int port) => throw new NotImplementedException(); 
-        
+        public void SetPort(int port) => throw new NotImplementedException();
+
 
         protected void MettreAJourStatuts(HttpResponseMessage? response)
         {
@@ -33,6 +33,6 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         // vouer à ne pas être implémenté ici mais dans les repositories qui en ont besoin
         public virtual Task<byte[]?> GetImageAsync(params object?[]? parameters) => throw new NotImplementedException();
         public virtual async Task<bool> UploadImage(Guid? id, string filePath) => true;
-        
+
     }
 }

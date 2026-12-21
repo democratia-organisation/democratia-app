@@ -14,7 +14,7 @@ namespace com.koyok.democratia
         INotificationRegistrationRepository? _notificationRegistrationService;
         IDeviceInstallationService? _deviceInstallationService;
         INotificationRegistrationRepository NotificationRegistrationService =>
-            _notificationRegistrationService ??=  IPlatformApplication.Current!.Services.GetService<INotificationRegistrationRepository>()!;
+            _notificationRegistrationService ??= IPlatformApplication.Current!.Services.GetService<INotificationRegistrationRepository>()!;
 
         IDeviceInstallationService DeviceInstallationService =>
             _deviceInstallationService ??= IPlatformApplication.Current!.Services.GetService<IDeviceInstallationService>()!;
