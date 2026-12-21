@@ -12,3 +12,8 @@ public sealed record AuthResponse(
 public sealed record LoginRequest(
             [property: JsonPropertyName("email")] string Email,
             [property: JsonPropertyName("password")] string Password);
+
+[JsonSerializable(typeof(LoginRequest))]
+[JsonSerializable(typeof(RefreshRequest))]
+[JsonSerializable(typeof(AuthResponse))]
+public partial class AuthJsonContext : JsonSerializerContext;

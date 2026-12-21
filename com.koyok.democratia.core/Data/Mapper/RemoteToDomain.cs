@@ -13,7 +13,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<InternauteRemoteSource>(source)!;
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.InternauteRemoteSource)!;
             var internaute = new Internaute(
                 remoteSource.id_internaute,
                 remoteSource.nom_internaute,
@@ -30,7 +30,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<PropositionRemoteSource>(source)!;
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.PropositionRemoteSource)!;
             var proposition = new Proposition(
                 remoteSource.id_proposition,
                 remoteSource.titre_proposition,
@@ -49,7 +49,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<ThematiqueRemoteSource>(source)!;
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.ThematiqueRemoteSource)!;
             var thematique = new Thematique(
                 remoteSource.id_thematique,
                 remoteSource.nom_thematique,
@@ -64,7 +64,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<GroupeRemoteSource>(source)!;
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.GroupeRemoteSource)!;
             var groupe = new Groupe(
                 remoteSource.id_groupe,
                 remoteSource.nom_groupe,
@@ -85,7 +85,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<CommentaireRemoteSource>(source);
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.CommentaireRemoteSource);
             var commentaire = new Commentaire(
                 remoteSource!.id_commentaire,
                 remoteSource.contenu_message,
@@ -104,7 +104,7 @@ namespace com.koyok.democratia.Data.Mapper.RemoteToDomain
     {
         public IModel Mapping(string source)
         {
-            var remoteSource = JsonSerializer.Deserialize<DeviceInstallationRemoteSource>(source);
+            var remoteSource = JsonSerializer.Deserialize(source, RemoteSourceJsonContext.Default.DeviceInstallationRemoteSource);
             var deviceInstallation = new DeviceInstallation
             {
                 InstallationId = remoteSource!.InstallationId,

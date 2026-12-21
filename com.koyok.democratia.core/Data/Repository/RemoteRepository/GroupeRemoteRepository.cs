@@ -6,6 +6,7 @@ using com.koyok.democratia.Domain.Repository;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace com.koyok.democratia.Data.Repository.RemoteRepository
 {
@@ -125,7 +126,6 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
                 throw new HttpRequestException("Erreur de connexion inattendu", ex);
             }
             string content = await response.Content.ReadAsStringAsync();
-            content = await GetRoleGroupe(content);
             return [.. RecuprerInformationConnexion<Groupe>(content)];
         }
 
@@ -151,23 +151,6 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
                 throw new HttpRequestException("Erreur de connexion inattendu", ex);
             }
             return await ExtraiteStatus(response);
-        }
-
-        public async Task<string> GetRoleGroupe(string rowGroupe)
-        {
-            try
-            {
-                var jsonArray = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(rowGroupe)!;
-                var content = jsonArray["data"].Deserialize<List<Dictionary<string, JsonElement>>>()!;
-                foreach (var item in content)
-                {
-                    item["is_admin"] = JsonSerializer.SerializeToElement(JsonSerializer.Deserialize<int>(item["id_role"]!.ToString()!) == (int)Role.Administrateur);
-                    item.Remove("id_role");
-                }
-                jsonArray["data"] = JsonSerializer.SerializeToElement(content);
-                return JsonSerializer.Serialize(jsonArray); ;
-            }
-            catch (Exception) { throw new FetchDataException(); }
         }
     }
 }

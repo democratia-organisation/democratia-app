@@ -26,6 +26,23 @@
 	    <ExcludeFromCurrentConfiguration>true</ExcludeFromCurrentConfiguration>
 	  </Compile>
 	</ItemGroup>
+	<Target Name="CopyMauiResourcesToWwwroot" BeforeTargets="AssignTargetPaths;ResolveStaticWebAssetsInputs">
+		<ItemGroup>
+			<MauiImageFiles Include="..\com.koyok.democratia.view\Resources\Images\**\*" />
+			<MauiFontFiles Include="..\com.koyok.democratia.view\Resources\Fonts\**\*" />
+			<MauiRawFiles Include="..\com.koyok.democratia.view\Resources\Raw\**\*" />
+		</ItemGroup>
+
+		<Copy SourceFiles="@(MauiImageFiles)"
+			  DestinationFolder="$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)"
+			  SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(MauiFontFiles)"
+			  DestinationFolder="$(MSBuildProjectDirectory)\wwwroot\fonts\%(RecursiveDir)"
+			  SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(MauiRawFiles)"
+			  DestinationFolder="$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)"
+			  SkipUnchangedFiles="true" />
+	</Target>
 	<ItemGroup>
 		<!-- Évite le doublon de MauiMaterialAssets.ttf entre Syncfusion.Maui.Inputs et Syncfusion.Maui.Toolkit -->
 		<PackageReference Include="Syncfusion.Maui.Toolkit" Version="1.0.13" ExcludeAssets="contentFiles;build;buildTransitive" />

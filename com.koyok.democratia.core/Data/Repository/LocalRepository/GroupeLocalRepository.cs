@@ -54,10 +54,5 @@ namespace com.koyok.democratia.Data.Repository.LocalRepository
         {
             throw new NotImplementedException();
         }
-
-        public async Task<string> GetRoleGroupe(string rowGroupe)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

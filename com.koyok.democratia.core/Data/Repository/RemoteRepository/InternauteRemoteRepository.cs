@@ -6,6 +6,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Collections;
+using com.koyok.democratia.Data.DataSource.Remote;
 
 namespace com.koyok.democratia.Data.Repository.RemoteRepository
 {
@@ -62,12 +63,7 @@ namespace com.koyok.democratia.Data.Repository.RemoteRepository
                 throw new HttpRequestException("Erreur de connexion inattendu", ex);
             }
 
-            string content = await response.Content.ReadAsStringAsync();
-            var sucess = (bool)JsonSerializer.Deserialize<Dictionary<string, object>>(content)!["sucess"];
-            if (!sucess) throw new ConnexionErrorException();
-            var tableau = JsonSerializer.Deserialize<Dictionary<string, object>>(content);
-            var reponse = tableau!["data"] as List<Dictionary<string, object>>;
-            return int.Parse(reponse![0]["COUNT(courriel)"].ToString()!) == 0;
+            return await ExtraiteStatus(response);
         }
 
         public async Task<bool> UpdateModelAsync(params object?[]? parameters)

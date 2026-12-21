@@ -53,10 +53,5 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         {
             return await remote.AjouterCreateur(id_internaute, id_groupe);
         }
-
-        public async Task<string> GetRoleGroupe(string rowGroupe)
-        {
-            return await remote.GetRoleGroupe(rowGroupe);
-        }
     }
 }

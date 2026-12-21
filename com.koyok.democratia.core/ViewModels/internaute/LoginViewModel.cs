@@ -11,7 +11,7 @@ using System.ComponentModel;
 
 namespace com.koyok.democratia.UI.internaute
 {
-    public partial class LoginViewModel(AuthenticateUseCase useCase)
+    public partial class LoginViewModel(AuthenticateUseCase useCase, IRefreshTokenVault refreshToken)
         : ObservableObject, INotifyPropertyChanged
     {
         [ObservableProperty] public partial string? adresseMail { get; set; }
@@ -43,7 +43,7 @@ namespace com.koyok.democratia.UI.internaute
                 catch (Exception ex)
                 {
                     errorMessage = Shell.Current.AppContext.Mapper!.MappingException(ex);
-                    SecureStorage.Default.RemoveAll();
+                    refreshToken.Clear();
                 }
             }
 

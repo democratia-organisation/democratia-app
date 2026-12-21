@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace com.koyok.democratia.Data.DataSource.Remote
 {
     [method: JsonConstructor]
-    internal class CommentaireRemoteSource(int id_commentaire, string? contenu_message, DateTime horodatage, int nb_signalement, string nom_internaute, string prenom_internaute, int id_role, Guid id_internaute) : IRemoteSource
+    public class CommentaireRemoteSource(int id_commentaire, string? contenu_message, DateTime horodatage, int nb_signalement, string nom_internaute, string prenom_internaute, int id_role, Guid id_internaute) : IRemoteSource
     {
 
         public int id_commentaire { get; set; } = id_commentaire;

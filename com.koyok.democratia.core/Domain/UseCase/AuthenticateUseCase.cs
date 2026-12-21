@@ -25,10 +25,11 @@ namespace com.koyok.democratia.Domain.UseCase
             CancellationToken ct = default)
         {
             using var request = CreateRequest(HttpMethod.Post, "users/login");
-            request.Content = JsonContent.Create(new LoginRequest(adresseMail, motDePasse));
+            request.Content = JsonContent.Create(new LoginRequest(adresseMail, motDePasse), AuthJsonContext.Default.LoginRequest);
 
             var client = CreateBrutClient();
             using var response = await client.SendAsync(request, ct);
+            //using var response = await client.PostAsJsonAsync("users/login", new LoginRequest(adresseMail, motDePasse), AuthJsonContext.Default.LoginRequest, ct);
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
             {
@@ -42,7 +43,7 @@ namespace com.koyok.democratia.Domain.UseCase
             if (!response.IsSuccessStatusCode)
                 throw new ConnexionErrorException();
 
-            var user = await response.Content.ReadFromJsonAsync<AuthResponse>(ct)
+            var user = await response.Content.ReadFromJsonAsync<AuthResponse>(AuthJsonContext.Default.AuthResponse, ct)
                 ?? throw new ConnexionErrorException();
 
             await ApplySessionAsync(user);
@@ -55,22 +56,24 @@ namespace com.koyok.democratia.Domain.UseCase
             try
             {
                 using var request = CreateRequest(HttpMethod.Post, "users/refresh");
+                string storedRefresh = "";
 
                 if (!OperatingSystem.IsBrowser())
                 {
-                    string? storedRefresh = await _refreshTokenVault.GetAsync();
+                    storedRefresh = (await _refreshTokenVault.GetAsync())!;
                     if (string.IsNullOrEmpty(storedRefresh))
                     {
                         ClearLocalState();
                         return false;
                     }
 
-                    request.Content = JsonContent.Create(new RefreshRequest(storedRefresh));
+                    request.Content = JsonContent.Create(new RefreshRequest(storedRefresh), AuthJsonContext.Default.RefreshRequest);
                 }
                 // Sur Web : aucun corps à envoyer, le navigateur joint automatiquement le cookie HttpOnly
 
                 var client = CreateBrutClient();
                 using var response = await client.SendAsync(request, ct);
+                //using var response = await client.PostAsJsonAsync("users/login", new RefreshRequest(storedRefresh), AuthJsonContext.Default.RefreshRequest, ct);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -110,7 +113,7 @@ namespace com.koyok.democratia.Domain.UseCase
                 {
                     string? storedRefresh = await _refreshTokenVault.GetAsync();
                     if (!string.IsNullOrEmpty(storedRefresh))
-                        request.Content = JsonContent.Create(new RefreshRequest(storedRefresh));
+                        request.Content = JsonContent.Create(new RefreshRequest(storedRefresh), AuthJsonContext.Default.RefreshRequest);
                 }
 
                 var client = CreateBrutClient();
@@ -130,7 +133,7 @@ namespace com.koyok.democratia.Domain.UseCase
         private async Task ApplySessionAsync(AuthResponse user)
         {
             AccessToken = user.AccessToken;
-            CurrentInternaute = (Internaute)mapper.Mapping(JsonSerializer.Serialize(user.Internaute));
+            CurrentInternaute = (Internaute)mapper.Mapping(JsonSerializer.Serialize(user.Internaute!, RemoteSourceJsonContext.Default.InternauteRemoteSource));
 
             // Sur natif uniquement : stocke le nouveau refresh token (rotation)
             if (!OperatingSystem.IsBrowser() && !string.IsNullOrEmpty(user.RefreshToken))

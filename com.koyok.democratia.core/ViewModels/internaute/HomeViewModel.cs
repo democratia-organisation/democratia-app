@@ -47,7 +47,7 @@ namespace com.koyok.democratia.UI.internaute
             List<Groupe> listeInformation = [];
             try
             { listeInformation = [.. (await repository.GetModelAsync(internaute!)).Cast<Groupe>()]!; }
-            catch (Exception)
+            catch (Exception ex)
             { throw new ConnexionErrorException(); }
             groupes.Clear();
             int byteReaden = 0;
