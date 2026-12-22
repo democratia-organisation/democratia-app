@@ -34,7 +34,7 @@
                 <Button
                     x:Name="supprimerButton"
                     AutomationId="supprimerButton"
-                    Command="{Binding ActionInternauteCommand}"
+                    Command="{Binding ActionSuppressionCommand}"
                     Text="{x:Static lang:AppResources.SuppCompte}" />
                 <Button
                     x:Name="preferenceButton"
@@ -45,7 +45,7 @@
                 <Button
                     x:Name="deconnexionButton"
                     AutomationId="deconnexionButton"
-                    Command="{Binding DeconnexionCommand}"
+                    Command="{Binding ActionDeconnexionCommand}"
                     Text="{x:Static lang:AppResources.messageDeconexion}" />
             </StackLayout>
         </Grid>

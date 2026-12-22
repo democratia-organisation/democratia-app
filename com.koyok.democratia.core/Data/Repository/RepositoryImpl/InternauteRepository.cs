@@ -35,7 +35,7 @@ namespace com.koyok.democratia.Data.Repository.RepositoryImpl
         public async Task<bool> DeleteModelAsync(params object?[]? parameters)
         {
 
-            return await remote.DeleteModelAsync(parameters);
+            return !(await Task.WhenAll(remote.DeleteModelAsync(parameters), local.DeleteModelAsync(parameters))).Contains(false);
         }
 
         public async Task<bool> SaveNotification(Groupe groupe, BitArray notificationChoices, Internaute internaute)

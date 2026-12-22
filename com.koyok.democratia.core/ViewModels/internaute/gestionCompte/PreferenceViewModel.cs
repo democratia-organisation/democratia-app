@@ -22,8 +22,8 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
 
         public PreferenceViewModel(ILocalizationService localizationService)
         {
-            languages = ["Français", "English (American)"];
-            themes = [localizationService.GetString("claire"), localizationService.GetString("sombre")];
+            languages = ["Français", "English (American)", localizationService.GetString("systemParam")];
+            themes = [localizationService.GetString("claire"), localizationService.GetString("sombre"), localizationService.GetString("systemParam")];
             languagesDict = [];
             themesDict = [];
             languagesDict.Add(languages[0], "fr-FR");
@@ -37,8 +37,8 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
         {
             var langueChoisi = language ?? Preferences.Default.Get(Settings.Language.ToString(), CultureInfo.CurrentCulture.Name);
             var themeChoisi = this.theme ?? themes!.First(value => themesDict[value] == Application.Current!.UserAppTheme);
-            var langage = languagesDict[langueChoisi];
-            AppTheme theme = themesDict[themeChoisi];
+            if (!languagesDict.TryGetValue(langueChoisi, out var langage)) langage = CultureInfo.CurrentCulture.Name;
+            if (!themesDict.TryGetValue(themeChoisi, out AppTheme theme)) theme = Application.Current!.PlatformAppTheme;
             Preferences.Default.Set(Settings.Language.ToString(), langage);
             // casting car Preferences ne supporte que les types primitif
             Preferences.Default.Set(Settings.Theme.ToString(), (int)theme);

@@ -1,7 +1,6 @@
 ﻿using com.koyok.democratia.Data.Mapper.RemoteToDomain;
 using com.koyok.democratia.Domain.Models;
 using com.koyok.democratia.Domain.Repository;
-using com.koyok.democratia.Domain.Exception;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;

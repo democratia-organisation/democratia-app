@@ -4,7 +4,6 @@ using Microsoft.Maui.Controls;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using com.koyok.democratia.Domain.Models;
-using com.koyok.democratia.Lib;
 using com.koyok.democratia.Domain.Repository;
 using com.koyok.democratia.Extension;
 using com.koyok.democratia.Domain.UseCase;
@@ -15,6 +14,7 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
     public partial class HomeGestionViewModel(IInternauteRepository internauteRepository, INotificationRegistrationRepository? notificationRegistrationService, AuthenticateUseCase useCase) : ObservableObject, IQueryAttributable, INotifyPropertyChanged
     {
         [ObservableProperty] public partial string? retourMessage { get; set; }
+        [ObservableProperty] public partial bool veutSupprimer { get; set; }
         private readonly IInternauteRepository? internauteRepository = internauteRepository;
         private Internaute? internaute;
         private readonly AuthenticateUseCase authenticateUseCase = useCase;
@@ -22,13 +22,27 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
         private bool _isNavigating = false;
         private readonly WeakReferenceMessenger weakReferenceMessenger = WeakReferenceMessenger.Default;
 
+        // implémenter de cette sorte pour éviter des race condition
+
         [RelayCommand]
-        private void ActionInternaute() =>
+        private void ActionSuppression() =>
             weakReferenceMessenger.Send<EventSuppression, string>(SuceffulyEnum.Send.ToString());
         [RelayCommand]
-        private void Deconnexion()
-        {
+        private void ActionDeconnexion() =>
             weakReferenceMessenger.Send<EventDeconnexion, string>(SuceffulyEnum.Send.ToString());
+        [RelayCommand]
+        private async Task Deconnexion()
+        {
+            try
+            {
+                await authenticateUseCase.LogoutAsync();
+                await notificationRegistrationService?.DeregisterDeviceAsync()!;
+                weakReferenceMessenger.Send<EventDeconnexion, string>(SuceffulyEnum.Sucess.ToString());
+            }
+            catch (Exception ex)
+            {
+                retourMessage = Shell.Current.AppContext.Mapper!.MappingException(ex);
+            }
         }
 
 
@@ -38,7 +52,6 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
             try
             {
                 await internauteRepository?.DeleteModelAsync(internaute)!;
-                await authenticateUseCase.LogoutAsync();
                 weakReferenceMessenger.Send<EventSuppression, string>(SuceffulyEnum.Sucess.ToString());
             }
             catch (Exception ex)
@@ -46,20 +59,6 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
                 retourMessage = Shell.Current.AppContext.Mapper!.MappingException(ex);
             }
 
-        }
-
-        [RelayCommand]
-        private async Task Deconnecter()
-        {
-            try
-            {
-
-                await notificationRegistrationService?.DeregisterDeviceAsync()!;
-            }
-            catch (Exception ex)
-            {
-                retourMessage = Shell.Current.AppContext.Mapper!.MappingException(ex);
-            }
         }
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)

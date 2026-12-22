@@ -29,10 +29,15 @@ namespace com.koyok.democratia.UI.internaute.gestionCompte
                     bool souhaiteQuitter = await DisplayAlertAsync(AppResources.deconnexion, AppResources.confirmDeconnexion, AppResources.oui, AppResources.non);
                     if (souhaiteQuitter)
                     {
-                        viewModel.DeconnecterCommand.Execute(null);
-                        SecureStorage.Default.RemoveAll();
-                        Environment.Exit(0);
+                        viewModel.DeconnexionCommand.Execute(null);
                     }
+
+
+                });
+            referenceMessenger.Register<HomeGestionPage, HomeGestionViewModel.EventDeconnexion, string>
+                (this, HomeGestionViewModel.SuceffulyEnum.Sucess.ToString(), (r, m) =>
+                {
+                    Environment.Exit(0);
                 });
         }
 
