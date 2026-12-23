@@ -41,7 +41,7 @@ namespace com.koyok.democratia.Domain.UseCase
             if (!response.IsSuccessStatusCode)
                 throw new ConnexionErrorException();
 
-            var user = await response.Content.ReadFromJsonAsync<AuthResponse>(AuthJsonContext.Default.AuthResponse, ct)
+            var user = await response.Content.ReadFromJsonAsync(AuthJsonContext.Default.AuthResponse, ct)
                 ?? throw new ConnexionErrorException();
 
             await ApplySessionAsync(user);
